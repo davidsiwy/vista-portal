@@ -179,9 +179,11 @@ function doPost(e) {
 
     // 'login' je veřejná akce; vše ostatní vyžaduje platný token (když AUTH.enforce)
     if (action !== 'login' && AUTH.enforce) {
-      if (!validateToken(data.token)) {
+      const auth = validateToken(data.token);
+      if (!auth) {
         return jsonResponse({ error: 'Neautorizováno. Přihlaste se prosím znovu.', code: 401 });
       }
+      _authRole = auth.role || '';
     }
 
     let result;
@@ -722,7 +724,7 @@ function getAll() {
   // employees
   const empItems = readSheetFromCache(cache, SHEETS.EMPLOYEES).items;
   const employees = empItems.map(function(r) {
-    return { id:r.id, name:r.name||'', role:r.role||'', dept:r.dept||'', accessLevel:r.accessLevel||'standard', pin:r.pin||'', email:r.email||'', createdAt:r.createdAt||'' };
+    return { id:r.id, name:r.name||'', role:r.role||'', dept:r.dept||'', accessLevel:r.accessLevel||'standard', pin:_canSeePins()?(r.pin||''):'', email:r.email||'', createdAt:r.createdAt||'' };
   }).filter(function(r){ return r.id; });
 
   // documents
@@ -803,7 +805,7 @@ function getEssential() {
   const cache = batchReadAll();
   const empItems = readSheetFromCache(cache, SHEETS.EMPLOYEES).items;
   const employees = empItems.filter(function(r){ return r.id; }).map(function(r){
-    return { id:r.id, name:r.name||'', role:r.role||'', dept:r.dept||'', accessLevel:r.accessLevel||'standard', pin:r.pin||'', email:r.email||'', createdAt:r.createdAt||'' };
+    return { id:r.id, name:r.name||'', role:r.role||'', dept:r.dept||'', accessLevel:r.accessLevel||'standard', pin:_canSeePins()?(r.pin||''):'', email:r.email||'', createdAt:r.createdAt||'' };
   });
   const taskItems = readSheetFromCache(cache, SHEETS.TASKS).items;
   const tasks = taskItems.filter(function(r){ return r.id; }).map(function(r){
@@ -1220,6 +1222,9 @@ function sendBiweeklyReport() {
 // ============================================================
 // ── Spreadsheet cache (platí po dobu jednoho requestu) ───────
 let _ss = null;
+// Role přihlášeného (z tokenu). PINy zaměstnanců vidí jen vedení.
+let _authRole = '';
+function _canSeePins() { return !AUTH.enforce || ['owner','gm','admin'].indexOf(_authRole) >= 0; }
 let _sheetCache = {};
 function getSS() {
   if (!_ss) _ss = SpreadsheetApp.getActiveSpreadsheet();
