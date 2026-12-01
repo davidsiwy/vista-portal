@@ -3824,7 +3824,7 @@ function renderOverview() {
 
     document.getElementById('dash-trzby-title').textContent = 'Tržby — ' + MONTHS_FULL2[curM] + ' ' + curY;
 
-    const SEGS_OV = ['Hotel','F&B','Wellness','Sport','C&B','Akademie'];
+    const SEGS_OV = ['Hotel','F&B','Wellness','Wellness F&B','Sport','C&B','Akademie'];
     const segTotals = SEGS_OV.map(s => curRows.reduce((sum,r) => sum+(r.segs?.[s]||0), 0));
     const maxSeg = Math.max(...segTotals, 1);
 
@@ -4074,11 +4074,41 @@ let trzbyUploadedAt = '';
 let trzbyView = 'vynosy';   // 'vynosy' | 'prijmy'
 let chartDaily = null, chartSegs = null, chartMonthly = null;
 
-const SEGS = ['Hotel', 'F&B', 'C&B', 'Wellness', 'Sport', 'Akademie'];
-const SEG_COLS = [2, 3, 4, 5, 6, 7];
+const SEGS = ['Hotel', 'F&B', 'C&B', 'Wellness', 'Wellness F&B', 'Sport', 'Akademie'];
+const SEG_COLS = [2, 3, 4, 5, 6, 7, 8];
 const PAYS = ['Hotovost', 'Kartou', 'Na účet', 'Faktura vystavena'];
 const PAY_COLS = [2, 3, 4, 5];
-const CAT_COLORS = ['#13302e','#586845','#9da38b','#dfc196','#9c7852','#3d301f'];
+const CAT_COLORS = ['#13302e','#586845','#9da38b','#dfc196','#c9a87a','#9c7852','#3d301f'];
+
+// Datum vždy v místním čase (toISOString posouvalo den o 1 zpět kvůli časovému pásmu).
+function trzbyYmd(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function trzbyRevive(r) { return { ...r, date: (r.y && r.m && r.day) ? new Date(r.y, r.m-1, r.day) : new Date(r.date) }; }
+
+// Najde sloupce podle názvu v hlavičce listu (sloupce se v reportech mezi měsíci posouvají).
+function trzbyHeaderMap(head, isPrijmy) {
+  const map = {};
+  (head || []).forEach((h, i) => {
+    if (i < 2 || h == null) return;
+    const s = String(h).toLowerCase().replace(/\s+/g, ' ').trim();
+    let cat = null;
+    if (isPrijmy) {
+      if (s.startsWith('hotovost')) cat = 'Hotovost';
+      else if (s.startsWith('kartou')) cat = 'Kartou';
+      else if (s.startsWith('na účet')) cat = 'Na účet';
+      else if (s.startsWith('faktura')) cat = 'Faktura vystavena';
+    } else {
+      if (s.startsWith('wellness') && (s.includes('jídlo') || s.includes('nápoj'))) cat = 'Wellness F&B';
+      else if (s.startsWith('wellness')) cat = 'Wellness';
+      else if (s.startsWith('hotel')) cat = 'Hotel';
+      else if (s.startsWith('c&b')) cat = 'C&B';
+      else if (s.startsWith('f&b')) cat = 'F&B';
+      else if (s.startsWith('sport')) cat = 'Sport';
+      else if (s.startsWith('akademie') || s.startsWith('tcvš')) cat = 'Akademie';
+    }
+    if (cat && map[cat] === undefined) map[cat] = i;
+  });
+  return map;
+}
 const MONTHS_CZ = ['','Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
 
 // active dataset + its category dimension
@@ -4326,8 +4356,8 @@ async function initTrzbyData() {
     const lsV = localStorage.getItem('vista_trzby_vynosy');
     const lsP = localStorage.getItem('vista_trzby_prijmy');
     const lsT = localStorage.getItem('vista_trzby_time');
-    if (lsV) { const p = JSON.parse(lsV); if (p.length) trzbyData  = p.map(r=>({...r,date:new Date(r.date)})); }
-    if (lsP) { const p = JSON.parse(lsP); if (p.length) prijmyData = p.map(r=>({...r,date:new Date(r.date)})); }
+    if (lsV) { const p = JSON.parse(lsV); if (p.length) trzbyData  = p.map(trzbyRevive); }
+    if (lsP) { const p = JSON.parse(lsP); if (p.length) prijmyData = p.map(trzbyRevive); }
     if (lsT) trzbyUploadedAt = lsT;
   } catch(e) {}
 
@@ -4336,8 +4366,8 @@ async function initTrzbyData() {
     try {
       const res = await apiCall('getTrzby', {});
       if (res) {
-        if (res.json)  { const p = JSON.parse(res.json);  if (p.length) trzbyData  = p.map(r=>({...r,date:new Date(r.date)})); }
-        if (res.json2) { const p = JSON.parse(res.json2); if (p.length) prijmyData = p.map(r=>({...r,date:new Date(r.date)})); }
+        if (res.json)  { const p = JSON.parse(res.json);  if (p.length) trzbyData  = p.map(trzbyRevive); }
+        if (res.json2) { const p = JSON.parse(res.json2); if (p.length) prijmyData = p.map(trzbyRevive); }
         if (res.uploadedAt) trzbyUploadedAt = res.uploadedAt;
       }
     } catch(e) {}
@@ -4350,8 +4380,8 @@ async function initTrzbyData() {
       const r2 = await fetch(base + '/trzby-data.json');
       if (r2.ok) {
         const d2 = await r2.json();
-        if (!trzbyData && d2.vynosy) trzbyData = d2.vynosy.map(r=>({...r, date:new Date(r.date)}));
-        if (!prijmyData && d2.prijmy) prijmyData = d2.prijmy.map(r=>({...r, date:new Date(r.date)}));
+        if (!trzbyData && d2.vynosy) trzbyData = d2.vynosy.map(trzbyRevive);
+        if (!prijmyData && d2.prijmy) prijmyData = d2.prijmy.map(trzbyRevive);
       }
     } catch(e2) {}
   }
@@ -4390,8 +4420,12 @@ function onTrzbyFile(input) {
       const catKey = isPrijmy ? 'pays' : 'segs';
 
       const rows = [];
+      let lastMap = null;
       wb.SheetNames.forEach(sn => {
         const arr = X.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: null });
+        let colMap = trzbyHeaderMap(arr[0], isPrijmy);
+        if (Object.keys(colMap).length < 3) colMap = lastMap || Object.fromEntries(cats.map((c,j) => [c, cols[j]]));
+        lastMap = colMap;
         for (let i = 1; i < arr.length; i++) {
           const r = arr[i];
           if (!r || r[0] == null) continue;
@@ -4402,7 +4436,7 @@ function onTrzbyFile(input) {
           const celkem = parseFloat(r[1]) || 0;
           if (celkem <= 0) continue;
           const breakdown = {};
-          cats.forEach((c,j) => { breakdown[c] = parseFloat(r[cols[j]]) || 0; });
+          cats.forEach(c => { breakdown[c] = colMap[c] !== undefined ? (parseFloat(r[colMap[c]]) || 0) : 0; });
           rows.push({ date: d, y: d.getFullYear(), m: d.getMonth()+1, day: d.getDate(), celkem, [catKey]: breakdown });
         }
       });
@@ -4420,8 +4454,8 @@ function onTrzbyFile(input) {
       // ulož do prohlížeče (funguje vždy, hned)
       let savedLocal = false;
       try {
-        if (trzbyData)  localStorage.setItem('vista_trzby_vynosy', JSON.stringify(trzbyData.map(r=>({date:r.date.toISOString().slice(0,10),y:r.y,m:r.m,day:r.day,celkem:r.celkem,segs:r.segs}))));
-        if (prijmyData) localStorage.setItem('vista_trzby_prijmy', JSON.stringify(prijmyData.map(r=>({date:r.date.toISOString().slice(0,10),y:r.y,m:r.m,day:r.day,celkem:r.celkem,pays:r.pays}))));
+        if (trzbyData)  localStorage.setItem('vista_trzby_vynosy', JSON.stringify(trzbyData.map(r=>({date:trzbyYmd(r.date),y:r.y,m:r.m,day:r.day,celkem:r.celkem,segs:r.segs}))));
+        if (prijmyData) localStorage.setItem('vista_trzby_prijmy', JSON.stringify(prijmyData.map(r=>({date:trzbyYmd(r.date),y:r.y,m:r.m,day:r.day,celkem:r.celkem,pays:r.pays}))));
         localStorage.setItem('vista_trzby_time', trzbyUploadedAt);
         savedLocal = true;
       } catch(e) {}
@@ -4430,8 +4464,8 @@ function onTrzbyFile(input) {
       if (!DEMO_MODE()) {
         try {
           const payload = { uploadedBy: currentUser?.name || '' };
-          if (trzbyData)  payload.json  = JSON.stringify(trzbyData.map(r=>({date:r.date.toISOString().slice(0,10),y:r.y,m:r.m,day:r.day,celkem:r.celkem,segs:r.segs})));
-          if (prijmyData) payload.json2 = JSON.stringify(prijmyData.map(r=>({date:r.date.toISOString().slice(0,10),y:r.y,m:r.m,day:r.day,celkem:r.celkem,pays:r.pays})));
+          if (trzbyData)  payload.json  = JSON.stringify(trzbyData.map(r=>({date:trzbyYmd(r.date),y:r.y,m:r.m,day:r.day,celkem:r.celkem,segs:r.segs})));
+          if (prijmyData) payload.json2 = JSON.stringify(prijmyData.map(r=>({date:trzbyYmd(r.date),y:r.y,m:r.m,day:r.day,celkem:r.celkem,pays:r.pays})));
           await apiCall('saveTrzby', payload);
         } catch(err) { /* starý Code.gs nebo offline — nevadí, máme localStorage */ }
       }
