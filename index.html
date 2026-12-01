@@ -893,9 +893,7 @@ function icon(name, cls) { return `<span class="icon-wrap${cls?' '+cls:''}">${IC
 
 const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyQwTgXJvlVocklxpOXhRYU7DJ6TwbtS40JqUZpQzOgS5R1DsbZqtC6myB1KdagYodS/exec',
-  // Role PINy jsou na serveru (Code.gs AUTH.pins) — zde jsou jen jako nouzový fallback
-  // pokud server vrátí Unknown action: login (starý Code.gs).
-  // Jakmile potvrdíš že server login funguje, tyto hodnoty lze vymazat.
+  // Role PINy jsou jen na serveru (Apps Script > Vlastnosti skriptu). Tady zůstávají prázdné.
   PINS: {
     owner: '',
     gm:    '',
@@ -1827,6 +1825,7 @@ async function doLogin() {
   } catch(e) {
     hideLoginLoading();
     const msg = String(e.message || '');
+    if (msg.indexOf('Příliš mnoho') >= 0) { err.textContent = msg; err.style.display = 'block'; return; }
     if (msg.indexOf('Nesprávný') >= 0 || msg.indexOf('PIN') >= 0) {
       err.textContent = 'Nesprávný PIN kód.'; err.style.display = 'block'; return;
     }
@@ -4371,19 +4370,6 @@ async function initTrzbyData() {
         if (res.uploadedAt) trzbyUploadedAt = res.uploadedAt;
       }
     } catch(e) {}
-  }
-
-  // fallback — JSON file
-  if (!trzbyData || !prijmyData) {
-    try {
-      const base = window.location.hostname.includes('github.io') ? '/vista-portal' : '';
-      const r2 = await fetch(base + '/trzby-data.json');
-      if (r2.ok) {
-        const d2 = await r2.json();
-        if (!trzbyData && d2.vynosy) trzbyData = d2.vynosy.map(trzbyRevive);
-        if (!prijmyData && d2.prijmy) prijmyData = d2.prijmy.map(trzbyRevive);
-      }
-    } catch(e2) {}
   }
 
   // Segment manager — filter to their own segment only

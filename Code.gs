@@ -35,25 +35,58 @@ const SHEETS = {
 };
 
 // ============================================================
-// AUTENTIZACE — PINy jsou TADY na serveru (ne v prohlížeči).
+// AUTENTIZACE
+// Žádná hesla v kódu (repo je veřejné). PINy vedení jsou ve Script Properties:
+//   Apps Script > Nastavení projektu (ozubené kolo) > Vlastnosti skriptu
+//   PIN_OWNER, PIN_GM, PIN_ADMIN
+// Podpisový klíč tokenů (TOKEN_SECRET) se vytvoří sám při prvním použití.
 // Endpoint vyžaduje platný token (kromě akce 'login').
 // ============================================================
 const AUTH = {
-  pins: {
-    owner: 'VistaMajitel2050',
-    gm:    'VistaGM2050',
-    admin: 'VistaResort2050'
-  },
-  // Podpisový klíč tokenů. KLIDNĚ ZMĚŇ na vlastní náhodný řetězec (a pak znovu Deploy).
-  secret: 'Vista-Token-Secret-2026-eY7pQ2mZ',
   ttlDays: 30,
   // Když true, endpoint odmítne požadavky bez platného tokenu.
-  // Pokud by se cokoli pokazilo a nešlo se přihlásit, dočasně dej false a Deploy.
-  enforce: true
+  enforce: true,
+  // Ochrana proti hádání PINů: max neúspěšných pokusů za 10 minut (celkem).
+  maxFailsPer10Min: 30
 };
 
+function _authSecret() {
+  const props = PropertiesService.getScriptProperties();
+  let s = props.getProperty('TOKEN_SECRET');
+  if (s) return s;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    s = props.getProperty('TOKEN_SECRET');
+    if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); props.setProperty('TOKEN_SECRET', s); }
+    return s;
+  } finally { lock.releaseLock(); }
+}
+function _rolePins() {
+  const p = PropertiesService.getScriptProperties().getProperties();
+  return { owner: String(p.PIN_OWNER || '').trim(), gm: String(p.PIN_GM || '').trim(), admin: String(p.PIN_ADMIN || '').trim() };
+}
+function _loginBlocked() {
+  return Number(CacheService.getScriptCache().get('login_fails') || 0) >= AUTH.maxFailsPer10Min;
+}
+function _loginFailed() {
+  const c = CacheService.getScriptCache();
+  c.put('login_fails', String(Number(c.get('login_fails') || 0) + 1), 600);
+}
+
+// Spusť ručně, když chceš všechny odhlásit (vygeneruje nový podpisový klíč).
+function odhlasitVsechny() {
+  PropertiesService.getScriptProperties().setProperty('TOKEN_SECRET', Utilities.getUuid() + Utilities.getUuid());
+  Logger.log('Nový klíč nastaven, všichni se musí přihlásit znovu.');
+}
+// Spusť ručně pro kontrolu, že jsou PINy vedení nastavené.
+function zkontrolovatPiny() {
+  const pins = _rolePins();
+  Object.keys(pins).forEach(function(k){ Logger.log(k + ': ' + (pins[k] ? 'nastaven (' + pins[k].length + ' znaků)' : 'CHYBÍ')); });
+}
+
 function _hmacHex(message) {
-  const raw = Utilities.computeHmacSha256Signature(message, AUTH.secret);
+  const raw = Utilities.computeHmacSha256Signature(message, _authSecret());
   return raw.map(function(b){ return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
 }
 function makeToken(role, uid, name) {
@@ -76,14 +109,17 @@ function validateToken(token) {
 function doLoginAction(data) {
   const pin = String(data.pin || '').trim();
   if (!pin) return { error: 'Zadejte PIN', code: 401 };
-  if (pin === AUTH.pins.owner) return { success: true, role: 'owner', user: { id: '__owner__', name: 'Majitel', role: 'Majitel', dept: '' }, token: makeToken('owner', '__owner__', 'Majitel') };
-  if (pin === AUTH.pins.gm)    return { success: true, role: 'gm',    user: { id: '__gm__', name: 'General Manager', role: 'GM', dept: '' }, token: makeToken('gm', '__gm__', 'General Manager') };
-  if (pin === AUTH.pins.admin) return { success: true, role: 'admin', user: { id: '__admin__', name: 'Administrátor', role: 'Admin', dept: '' }, token: makeToken('admin', '__admin__', 'Administrátor') };
+  if (_loginBlocked()) return { error: 'Příliš mnoho pokusů. Zkuste to za 10 minut.', code: 429 };
+  const pins = _rolePins();
+  if (pins.owner && pin === pins.owner) return { success: true, role: 'owner', user: { id: '__owner__', name: 'Majitel', role: 'Majitel', dept: '' }, token: makeToken('owner', '__owner__', 'Majitel') };
+  if (pins.gm    && pin === pins.gm)    return { success: true, role: 'gm',    user: { id: '__gm__', name: 'General Manager', role: 'GM', dept: '' }, token: makeToken('gm', '__gm__', 'General Manager') };
+  if (pins.admin && pin === pins.admin) return { success: true, role: 'admin', user: { id: '__admin__', name: 'Administrátor', role: 'Admin', dept: '' }, token: makeToken('admin', '__admin__', 'Administrátor') };
   const emp = readSheet(SHEETS.EMPLOYEES).items.find(function(e){ return String(e.pin).trim() === pin; });
   if (emp) {
     var role = emp.accessLevel === 'segment_manager' ? 'segment_manager' : 'employee';
     return { success: true, role: role, user: { id: emp.id, name: emp.name, role: emp.role, dept: emp.dept, accessLevel: emp.accessLevel||'standard' }, token: makeToken(role, emp.id, emp.name) };
   }
+  _loginFailed();
   return { error: 'Nesprávný PIN', code: 401 };
 }
 
