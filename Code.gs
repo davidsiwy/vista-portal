@@ -79,6 +79,52 @@ function odhlasitVsechny() {
   PropertiesService.getScriptProperties().setProperty('TOKEN_SECRET', Utilities.getUuid() + Utilities.getUuid());
   Logger.log('Nový klíč nastaven, všichni se musí přihlásit znovu.');
 }
+// Spusť ručně: chybějícím PINům vedení vygeneruje nové (8 číslic), uloží je do Vlastností skriptu
+// a pošle je mailem majiteli tabulky. Existující PINy nemění.
+function nastavitPinyVedeni() {
+  const props = PropertiesService.getScriptProperties();
+  const used = {};
+  readSheet(SHEETS.EMPLOYEES).items.forEach(function(e){ used[String(e.pin).trim()] = true; });
+  const lines = [];
+  [['PIN_OWNER', 'Majitel'], ['PIN_GM', 'General Manager'], ['PIN_ADMIN', 'Admin']].forEach(function(kv) {
+    let v = String(props.getProperty(kv[0]) || '').trim();
+    while (!v || used[v]) {
+      const hex = Utilities.getUuid().replace(/-/g, '');
+      v = String(10000000 + (parseInt(hex.slice(0, 12), 16) % 90000000));
+    }
+    props.setProperty(kv[0], v);
+    used[v] = true;
+    lines.push(kv[1] + ': ' + v);
+  });
+  const to = DriveApp.getFileById(getSS().getId()).getOwner().getEmail();
+  GmailApp.sendEmail(to, 'Vista Portál: PINy vedení',
+    'PINy do internal.vistaresort.cz\n\n' + lines.join('\n') +
+    '\n\nZměnit je jde v Apps Script > Nastavení projektu > Vlastnosti skriptu.', { name: 'Vista Portál' });
+  Logger.log('PINy vedení nastaveny a poslány na ' + to);
+}
+
+// Spusť ručně: načte tržby ze souborů vista-import-vynosy.json / vista-import-prijmy.json
+// na Google Disku (formát jako ukládá portál), uloží je a soubory dá do koše.
+function importTrzbyZDisku() {
+  const take = function(name) {
+    const it = DriveApp.getFilesByName(name);
+    if (!it.hasNext()) return null;
+    const f = it.next();
+    const s = f.getBlob().getDataAsString('UTF-8');
+    const arr = JSON.parse(s);
+    if (!Array.isArray(arr) || !arr.length) throw new Error(name + ': prázdná data');
+    return { file: f, json: s, rows: arr.length, last: arr[arr.length - 1].date };
+  };
+  const v = take('vista-import-vynosy.json'), p = take('vista-import-prijmy.json');
+  if (!v && !p) throw new Error('Soubory k importu na Disku nejsou.');
+  const data = { uploadedBy: 'Import' };
+  if (v) data.json = v.json;
+  if (p) data.json2 = p.json;
+  saveTrzby(data);
+  if (v) { v.file.setTrashed(true); Logger.log('Výnosy: ' + v.rows + ' dní, poslední ' + v.last); }
+  if (p) { p.file.setTrashed(true); Logger.log('Příjmy: ' + p.rows + ' dní, poslední ' + p.last); }
+}
+
 // Spusť ručně pro kontrolu, že jsou PINy vedení nastavené.
 function zkontrolovatPiny() {
   const pins = _rolePins();
