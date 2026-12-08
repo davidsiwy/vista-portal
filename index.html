@@ -852,6 +852,138 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ============ MARKETING KALENDÁŘ ============ */
+.mk-toolbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:22px; }
+.mk-seg { display:inline-flex; background:var(--paper-2); border-radius:var(--r-pill); padding:3px; }
+.mk-seg button { border:none; background:none; padding:7px 16px; border-radius:var(--r-pill); font:600 13px var(--sans); color:var(--ink-soft); cursor:pointer; }
+.mk-seg button.active { background:var(--card); color:var(--peacock); box-shadow:var(--shadow-xs); }
+.mk-nav { display:flex; align-items:center; gap:8px; }
+.mk-nav-btn { width:32px; height:32px; border-radius:50%; border:1.5px solid var(--line-strong); background:var(--card); cursor:pointer; font-size:16px; line-height:1; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; }
+.mk-nav-btn:hover { border-color:var(--warm-tan); color:var(--ink); }
+.mk-nav-label { font-family:var(--serif); font-size:19px; color:var(--peacock); text-align:center; white-space:nowrap; }
+.mk-nav-sub { font-size:12px; color:var(--ink-faint); font-family:var(--sans); margin-left:2px; }
+.mk-spacer { flex:1; }
+.mk-banner { margin-bottom:20px; }
+.mk-gantt { background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:14px; }
+.mk-g-row { display:grid; grid-template-columns:170px minmax(0,1fr); border-top:1px solid var(--line); }
+.mk-g-row.mk-g-head { border-top:none; }
+.mk-g-label { padding:10px 14px; font-size:13px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:9px; border-right:1px solid var(--line); background:var(--paper); min-width:0; }
+.mk-g-label span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mk-svc-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.mk-g-track { position:relative; min-height:40px; }
+.mk-g-track.editable { cursor:cell; }
+.mk-g-month { position:absolute; top:0; bottom:0; border-left:1px solid var(--line); pointer-events:none; }
+.mk-g-month.alt { background:rgba(239,234,223,0.38); }
+.mk-g-head .mk-g-track { height:66px; }
+.mk-g-mlabel { position:absolute; top:9px; font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-faint); padding-left:6px; pointer-events:none; }
+.mk-ms { position:absolute; top:31px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:600; color:var(--warm-tan); white-space:nowrap; cursor:default; }
+.mk-ms i { width:7px; height:7px; background:var(--warm-tan); transform:rotate(45deg); display:block; }
+.mk-ms.low span { margin-top:12px; }
+.mk-today { position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--danger); opacity:0.5; z-index:2; pointer-events:none; }
+.mk-bar { position:absolute; height:24px; border-radius:7px; font-size:11.5px; font-weight:600; display:flex; align-items:center; padding:0 8px; white-space:nowrap; overflow:hidden; cursor:pointer; z-index:3; border:1.5px solid var(--c); background:var(--bg); color:var(--c); transition:transform 0.12s var(--ease), box-shadow 0.12s var(--ease); font-family:var(--sans); }
+.mk-bar:hover { transform:translateY(-1px); box-shadow:var(--shadow-sm); z-index:4; }
+.mk-bar.st-planned { border-style:dashed; }
+.mk-bar.st-running { background:var(--c); color:#fff; }
+.mk-bar.st-done { background:var(--paper-2); border-color:var(--line-strong); color:var(--ink-soft); }
+.mk-bar.st-cancelled { background:transparent; border-color:var(--line-strong); color:var(--ink-faint); text-decoration:line-through; }
+.mk-bar.clip-l { border-top-left-radius:0; border-bottom-left-radius:0; }
+.mk-bar.clip-r { border-top-right-radius:0; border-bottom-right-radius:0; }
+.mk-bar-fill { position:absolute; left:0; bottom:0; height:3px; background:currentColor; opacity:0.5; }
+.mk-bar span { position:relative; overflow:hidden; text-overflow:ellipsis; }
+.mk-legend { display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--ink-soft); margin:0 2px 30px; align-items:center; }
+.mk-legend .mk-bar { position:static; height:16px; width:26px; padding:0; cursor:default; --c:var(--fern); --bg:var(--ok-soft); }
+.mk-legend .mk-bar:hover { transform:none; box-shadow:none; }
+.mk-legend-item { display:inline-flex; align-items:center; gap:7px; }
+.mk-h3 { font-family:var(--serif); font-size:21px; color:var(--peacock); font-weight:500; margin:0 0 12px; }
+.mk-card { background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:18px; }
+.mk-camp-row { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1fr) 130px; gap:14px; align-items:center; padding:14px 18px; border-top:1px solid var(--line); cursor:pointer; transition:background 0.14s; }
+.mk-camp-row:first-child { border-top:none; }
+.mk-camp-row:hover { background:var(--paper); }
+.mk-camp-title { font-weight:600; font-size:14px; color:var(--ink); display:flex; align-items:center; gap:9px; min-width:0; }
+.mk-camp-title span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mk-muted { font-size:12.5px; color:var(--ink-soft); }
+.mk-faint { font-size:12px; color:var(--ink-faint); }
+.mk-prog { height:6px; background:var(--paper-2); border-radius:99px; overflow:hidden; }
+.mk-prog > div { height:100%; background:var(--fern); border-radius:99px; }
+.mk-prog-txt { font-size:11px; color:var(--ink-faint); margin-top:4px; }
+.mk-st { display:inline-block; font-size:11px; font-weight:600; padding:3px 10px; border-radius:99px; white-space:nowrap; }
+.mk-st.planned { background:var(--paper-2); color:var(--ink-soft); }
+.mk-st.preparing { background:var(--warn-soft); color:var(--warn); }
+.mk-st.running { background:var(--ok-soft); color:var(--ok); }
+.mk-st.done { background:#e4ebe9; color:var(--peacock); }
+.mk-st.cancelled { background:var(--danger-soft); color:var(--danger); }
+.mk-svc-chip { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:99px; white-space:nowrap; }
+.mk-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+.mk-stat { background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px 18px; box-shadow:var(--shadow-xs); }
+.mk-stat-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-faint); margin-bottom:6px; }
+.mk-stat-val { font-family:var(--serif); font-size:30px; color:var(--peacock); line-height:1.05; }
+.mk-stat-val.danger { color:var(--danger); }
+.mk-group-head { display:flex; align-items:center; gap:10px; padding:13px 16px; background:var(--paper); flex-wrap:wrap; }
+.mk-group-title { font-weight:600; font-size:14px; color:var(--ink); cursor:pointer; }
+.mk-group-title:hover { color:var(--peacock); text-decoration:underline; }
+.mk-group-title.static { cursor:default; text-decoration:none !important; color:var(--ink) !important; }
+.mk-group-head .mk-faint { margin-left:auto; }
+.mk-group-head.danger { background:var(--danger-soft); }
+.mk-group-head.danger .mk-group-title { color:var(--danger) !important; }
+.mk-task { display:grid; grid-template-columns:26px minmax(0,1fr) auto auto; gap:12px; align-items:center; padding:11px 16px; border-top:1px solid var(--line); }
+.mk-check { width:22px; height:22px; border-radius:7px; border:1.5px solid var(--line-strong); background:var(--card); cursor:pointer; display:flex; align-items:center; justify-content:center; color:transparent; font-size:13px; padding:0; transition:all 0.14s; }
+.mk-check:hover:not(:disabled) { border-color:var(--fern); color:var(--line-strong); }
+.mk-check:disabled { cursor:not-allowed; opacity:0.45; }
+.mk-task.done .mk-check { background:var(--fern); border-color:var(--fern); color:#fff; }
+.mk-task-main { cursor:pointer; min-width:0; }
+.mk-task-title { font-size:14px; font-weight:500; color:var(--ink); }
+.mk-task-main:hover .mk-task-title { color:var(--peacock); text-decoration:underline; }
+.mk-task.done .mk-task-title { text-decoration:line-through; color:var(--ink-faint); }
+.mk-task-sub { font-size:12px; color:var(--ink-faint); margin-top:3px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.mk-task-day { font-size:12.5px; color:var(--ink-soft); white-space:nowrap; text-align:right; }
+.mk-task.over .mk-task-day, .mk-task.over .mk-day-m { color:var(--danger); font-weight:600; }
+.mk-day-m { display:none; }
+.mk-empty { padding:22px 18px; font-size:13.5px; color:var(--ink-faint); }
+.mk-chiprow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; align-items:center; }
+.mk-run-chip { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:var(--r-pill); border:1.5px solid var(--line-strong); background:var(--card); font-size:13px; font-weight:500; cursor:pointer; color:var(--ink); font-family:var(--sans); }
+.mk-run-chip:hover { border-color:var(--warm-tan); }
+.mk-tpl-card { padding:16px 18px; border-top:1px solid var(--line); display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.mk-tpl-card:first-child { border-top:none; }
+.mk-tpl-card .mk-camp-title { flex:1; min-width:200px; }
+.mk-detail-head { display:flex; gap:12px; align-items:flex-start; margin-bottom:6px; }
+.mk-detail-title { font-family:var(--serif); font-size:28px; color:var(--peacock); line-height:1.15; flex:1; }
+.mk-section { margin-top:24px; }
+.mk-section-title { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin-bottom:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.mk-week-label { font-size:12px; font-weight:600; color:var(--warm-tan); padding:12px 16px 4px; border-top:1px solid var(--line); }
+.mk-week-label:first-child { border-top:none; }
+.mk-week-label + .mk-task { border-top:none; }
+.mk-text { font-size:14px; color:var(--ink-soft); line-height:1.6; white-space:pre-wrap; font-family:var(--sans); }
+.mk-gen-row { display:grid; grid-template-columns:24px minmax(0,1fr) 150px 180px 110px; gap:10px; align-items:center; padding:9px 0; border-top:1px solid var(--line); }
+.mk-gen-row input[type=text], .mk-gen-row input[type=date], .mk-gen-row select, .mk-tpl-row input, .mk-tpl-row select { width:100%; padding:8px 10px; border:1.5px solid var(--line-strong); border-radius:8px; font:13px var(--sans); color:var(--ink); background:var(--card); min-width:0; }
+.mk-gen-row input[type=checkbox] { width:17px; height:17px; accent-color:var(--peacock); }
+.mk-gen-row.off { opacity:0.45; }
+.mk-gen-row .past { border-color:var(--warn); background:var(--warn-soft); }
+.mk-gen-row .invalid, .mk-tpl-row .invalid { border-color:var(--danger); background:var(--danger-soft); }
+.mk-gen-head { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-faint); border-top:none; padding-bottom:4px; }
+.mk-tpl-row { display:grid; grid-template-columns:minmax(0,1fr) 120px 80px 110px 170px 32px; gap:8px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+.mk-tpl-row.mk-gen-head { border-top:none; }
+.mk-x { width:30px; height:30px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--card); cursor:pointer; color:var(--ink-faint); font-size:14px; }
+.mk-x:hover { border-color:var(--danger); color:var(--danger); }
+.mk-camp-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--peacock); cursor:pointer; text-decoration:underline; text-underline-offset:2px; background:none; border:none; padding:0; font-family:var(--sans); }
+@media (max-width: 860px) {
+  .mk-camp-row { grid-template-columns:minmax(0,1fr) auto; }
+  .mk-hide-m { display:none !important; }
+  .mk-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mk-gen-row { grid-template-columns:24px minmax(0,1fr); }
+  .mk-gen-row > :nth-child(n+3) { grid-column:2; }
+  .mk-gen-head { display:none; }
+  .mk-tpl-row { grid-template-columns:1fr 1fr; }
+  .mk-tpl-row > :first-child { grid-column:1 / -1; }
+}
+@media (max-width: 760px) {
+  .mk-gantt, .mk-legend { display:none; }
+  .mk-task { grid-template-columns:26px minmax(0,1fr); }
+  .mk-task-day, .mk-task > .mk-st { display:none; }
+  .mk-day-m { display:inline; }
+  .mk-detail-title { font-size:22px; }
+  .mk-nav-label { font-size:16px; }
+}
 </style>
 
 </head>
@@ -987,6 +1119,20 @@ const DEMO_MODE = () => CONFIG.SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'
       </select>
     </div>
     <div id="tasks-container"><div class="loading"><div class="spinner"></div>Načítám...</div></div>
+  </div>
+
+  <!-- ============ MARKETING TAB ============ -->
+  <div id="tab-marketing" class="main" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Marketingový kalendář</div>
+        <div class="section-subtitle" id="mk-subtitle">Roční plán kampaní a týdenní úkoly</div>
+      </div>
+      <button class="btn-sm primary" id="mk-new-btn" onclick="openCampaignModal()" style="display:none">+ Nová kampaň</button>
+    </div>
+    <div id="mk-banner"></div>
+    <div class="mk-toolbar" id="mk-toolbar"></div>
+    <div id="mk-content"></div>
   </div>
 
   <!-- ============ DOCS TAB ============ -->
@@ -1597,6 +1743,49 @@ const DEMO_MODE = () => CONFIG.SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'
   </div>
 </div>
 
+<!-- MARKETING: DETAIL KAMPANĚ (musí být v DOM před modaly úkolů, ať se úkol otevře nad ní) -->
+<div class="modal-overlay" id="campaign-detail-modal">
+  <div class="modal xwide" id="campaign-detail-content"></div>
+</div>
+
+<!-- MARKETING: NOVÁ / UPRAVIT KAMPAŇ -->
+<div class="modal-overlay" id="campaign-modal">
+  <div class="modal wide">
+    <h2 id="campaign-modal-title">Nová kampaň</h2>
+    <input type="hidden" id="camp-edit-id">
+    <div class="form-group"><label>Název kampaně *</label><input type="text" id="camp-title" placeholder="Valentýn ve wellness" maxlength="120"></div>
+    <div class="form-row">
+      <div class="form-group" style="margin:0"><label>Služba *</label><select id="camp-service"></select></div>
+      <div class="form-group" style="margin:0"><label>Stav</label><select id="camp-status"></select></div>
+    </div>
+    <div class="form-row" style="margin-top:18px">
+      <div class="form-group" style="margin:0"><label>Začátek *</label><input type="date" id="camp-start"></div>
+      <div class="form-group" style="margin:0"><label>Konec *</label><input type="date" id="camp-end"></div>
+    </div>
+    <div class="form-group" style="margin-top:18px"><label>Odpovědná osoba</label><select id="camp-owner"></select><div class="hint">Na ni se přiřadí úkoly ze šablony, které nemají určeného řešitele.</div></div>
+    <div class="form-group"><label>Cíl kampaně</label><input type="text" id="camp-goal" placeholder="40 prodaných voucherů, 25 poptávek svateb…" maxlength="200"></div>
+    <div class="form-group"><label>Kanály</label><div class="chips" id="camp-channels"></div></div>
+    <div class="form-group" id="camp-budget-wrap"><label>Rozpočet (Kč)</label><input type="number" id="camp-budget" min="0" step="1000" placeholder="0" style="max-width:220px"><div class="hint">Vidí jen vedení.</div></div>
+    <div class="form-group"><label>Popis a zadání</label><textarea id="camp-desc" placeholder="Nabídka, cílová skupina, hlavní sdělení…"></textarea></div>
+    <div class="form-group" id="camp-results-wrap"><label>Vyhodnocení</label><textarea id="camp-results" placeholder="Výsledky: leady, prodeje, náklady, co fungovalo a co ne…"></textarea></div>
+    <div class="form-group" id="camp-template-wrap"><label>Úkoly ze šablony</label><select id="camp-template"></select><div class="hint">Po uložení se zobrazí náhled úkolů, ve kterém jde upravit termíny i řešitele.</div></div>
+    <div class="modal-actions">
+      <button class="btn-sm secondary" onclick="closeCampaignModal()">Zrušit</button>
+      <button class="btn-sm primary" id="camp-save-btn" onclick="saveCampaign()">Uložit kampaň</button>
+    </div>
+  </div>
+</div>
+
+<!-- MARKETING: NÁHLED ÚKOLŮ ZE ŠABLONY -->
+<div class="modal-overlay" id="mk-gen-modal">
+  <div class="modal xwide" id="mk-gen-content"></div>
+</div>
+
+<!-- MARKETING: EDITOR ŠABLONY KAMPANĚ -->
+<div class="modal-overlay" id="mk-tpl-modal">
+  <div class="modal xwide" id="mk-tpl-content"></div>
+</div>
+
 <!-- NEW/EDIT TASK MODAL -->
 <div class="modal-overlay" id="task-modal">
   <div class="modal wide">
@@ -1612,6 +1801,8 @@ const DEMO_MODE = () => CONFIG.SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'
         <div class="form-group" style="margin:0"><label>Priorita</label><select id="task-priority"><option value="low">Nízká</option><option value="medium" selected>Střední</option><option value="high">Vysoká</option></select></div>
       </div>
     </div>
+
+    <div class="form-group" id="task-campaign-wrap" style="display:none"><label>Kampaň v marketingovém kalendáři (nepovinné)</label><select id="task-campaign"><option value="">Bez kampaně</option></select></div>
 
     <div class="form-group"><label id="task-who-label">Kdo to udělá?</label><div id="task-assignees-list" class="person-pick"></div></div>
 
@@ -1871,11 +2062,13 @@ function tabsForRole() {
     { key:'invoices',  label:'Faktury' },
     { key:'trzby',    label:'Tržby' },
     { key:'tasks',    label:'Úkoly' },
+    { key:'marketing', label:'Marketing' },
     { key:'reports',  label:'Reporty' }
   ];
   if (isAdmin) return [
     { key:'overview',  label:'Přehled' },
     { key:'tasks',     label:'Úkoly' },
+    { key:'marketing', label:'Marketing' },
     { key:'docs',      label:'Dokumenty' },
     { key:'invoices',  label:'Faktury' },
     { key:'trzby',     label:'Tržby' },
@@ -1887,6 +2080,7 @@ function tabsForRole() {
   if (isSegmentManager) return [
     { key:'overview', label:'Přehled' },
     { key:'tasks',    label:'Úkoly' },
+    { key:'marketing', label:'Marketing' },
     { key:'trzby',    label:'Tržby' },
     { key:'docs',     label:'Dokumenty' },
     { key:'reports',  label:'Reporty' },
@@ -1896,6 +2090,7 @@ function tabsForRole() {
   return [
     { key:'overview',  label:'Přehled' },
     { key:'tasks',     label:'Úkoly' },
+    { key:'marketing', label:'Marketing' },
     { key:'docs',      label:'Dokumenty' },
     { key:'reports',   label:'Reporty' },
     { key:'requests',  label:'Požadavky' },
@@ -1917,7 +2112,7 @@ function buildTabs() {
   });
 }
 
-const ALL_TAB_KEYS = ['tasks','docs','admin','invoices','worklog','overview','trzby','reports','requests'];
+const ALL_TAB_KEYS = ['tasks','marketing','docs','admin','invoices','worklog','overview','trzby','reports','requests'];
 
 let _appReady = false;
 
@@ -1973,6 +2168,7 @@ function switchTab(tab) {
   });
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   if (tab === 'tasks') renderTasks();
+  if (tab === 'marketing') renderMarketing();
   if (tab === 'docs') renderDocuments();
   if (tab === 'admin') renderAdmin();
   if (tab === 'invoices') renderInvoices();
@@ -2005,6 +2201,9 @@ async function loadData() {
     reports       = essential.reports || [];
     taskTemplates = essential.taskTemplates || [];
     requests      = essential.requests || [];
+    mkBackendReady = Array.isArray(essential.campaigns);
+    campaigns         = essential.campaigns || [];
+    campaignTemplates = essential.campaignTemplates || [];
     buildFilterOptions();
     // Fáze 2 — zbytek na pozadí pokud essential nemělo vše
     if (!essential.documents?.length && !essential.worklog?.length) {
@@ -2021,6 +2220,7 @@ async function loadData() {
           reports       = full.reports || [];
           taskTemplates = full.taskTemplates || [];
           requests      = full.requests || [];
+          if (Array.isArray(full.campaigns)) { mkBackendReady = true; campaigns = full.campaigns; campaignTemplates = full.campaignTemplates || []; }
           refreshAll();
         } catch(e) {}
       }, 100);
@@ -2033,6 +2233,7 @@ async function loadData() {
 function refreshAll() {
   buildFilterOptions();
   if (activeTab === 'tasks') renderTasks();
+  if (activeTab === 'marketing') renderMarketing();
   if (activeTab === 'docs') renderDocuments();
   if (activeTab === 'admin') renderAdmin();
   if (activeTab === 'invoices') renderInvoices();
@@ -2101,6 +2302,11 @@ function visibleTasks() {
 }
 
 function renderTasks() {
+  renderTasksOnly();
+  if (activeTab === 'marketing' && typeof renderMarketing === 'function') renderMarketing();
+  if (typeof currentCampaignId !== 'undefined' && currentCampaignId && mkModalOpen('campaign-detail-modal')) openCampaignDetail(currentCampaignId, true);
+}
+function renderTasksOnly() {
   const c = document.getElementById('tasks-container');
   const list = visibleTasks();
   const sub = document.getElementById('tasks-subtitle');
@@ -2187,7 +2393,9 @@ function openTaskDetail(taskId) {
   const canEdit = isAdmin || isOwner || t.createdBy === currentUser?.id || (t.assignees||[]).includes(currentUser?.id);
   const canDelete = isAdmin || t.createdBy === currentUser?.id;
 
-  let statusOpts = TASK_STATUSES.map(s => `<button class="status-opt ${ (t.status||'todo')===s.key ? 'active':''}" onclick="changeTaskStatus('${t.id}','${s.key}')">${s.label}</button>`).join('');
+  const canStatus = canEdit || (typeof mkCanTouchTask === 'function' && mkCanTouchTask(t));
+  let statusOpts = TASK_STATUSES.map(s => `<button class="status-opt ${ (t.status||'todo')===s.key ? 'active':''}" ${canStatus ? `onclick="changeTaskStatus('${t.id}','${s.key}')"` : 'disabled title="Stav může měnit jen řešitel, zadavatel nebo vedení"'}>${s.label}</button>`).join('');
+  const tCamp = t.campaignId ? campaigns.find(c => c.id === t.campaignId) : null;
 
   let attachHtml = (t.attachments || []).map(a => `<div class="attachment-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> <a href="${esc(a.url)}" target="_blank">${esc(a.name)}</a> <span style="color:var(--ink-faint);font-size:11px;margin-left:auto">${fmtDate(a.uploadedAt)}</span></div>`).join('');
 
@@ -2207,6 +2415,7 @@ function openTaskDetail(taskId) {
       <button class="btn-icon" onclick="closeTaskDetail()" title="Zavřít">✕</button>
     </div>
     ${t.desc ? `<p style="font-family:var(--sans);color:var(--ink-soft);font-size:14px;line-height:1.6;margin-bottom:4px">${esc(t.desc)}</p>` : ''}
+    ${tCamp ? `<div style="margin:6px 0 10px"><span class="mk-faint">Kampaň: </span><button class="mk-camp-link" onclick="closeTaskDetail();openCampaignDetail('${escAttr(tCamp.id)}')">${esc(tCamp.title)}</button></div>` : ''}
 
     <div class="task-detail-row">
       <div class="tdr-item"><div class="tdr-label">Segment</div><div class="tdr-value">${t.segment ? esc(t.segment) : '—'}</div></div>
@@ -2348,6 +2557,7 @@ function openNewTask() {
   taskSelAssignees = new Set();
   taskSelDeps = new Set();
   applyTaskModalMode();
+  mkFillTaskCampaignSelect('');
   buildPeoplePick([], []);
   document.getElementById('task-modal').classList.add('open');
   setTimeout(() => document.getElementById('task-title').focus(), 60);
@@ -2367,6 +2577,7 @@ function openEditTask(taskId) {
   taskSelAssignees = new Set(t.assignees || []);
   taskSelDeps = new Set(t.dependsOn || []);
   applyTaskModalMode();
+  mkFillTaskCampaignSelect(t.campaignId || '');
   buildPeoplePick(t.assignees || [], t.dependsOn || []);
   document.getElementById('task-modal').classList.add('open');
 }
@@ -2416,7 +2627,7 @@ async function saveTask() {
   const editId = document.getElementById('task-edit-id').value;
   const title = document.getElementById('task-title').value.trim();
   const desc = document.getElementById('task-desc').value.trim();
-  const segment = document.getElementById('task-segment').value;
+  const segmentRaw = document.getElementById('task-segment').value;
   const priority = document.getElementById('task-priority').value || 'medium';
   const deadlineRaw = document.getElementById('task-deadline').value;
   const assignees = [...taskSelAssignees];
@@ -2424,20 +2635,22 @@ async function saveTask() {
   if (!title) { showToast('Napište co je potřeba udělat', 'error'); return; }
   if (assignees.length === 0) { showToast('Vyberte kdo úkol udělá', 'error'); return; }
   const deadline = deadlineRaw ? new Date(deadlineRaw + 'T23:59:59').toISOString() : '';
+  const campaignId = document.getElementById('task-campaign')?.value || '';
+  const segment = segmentRaw || (campaignId ? 'Marketing' : '');
 
   if (editId) {
     const t = tasks.find(x => x.id === editId);
-    if (t) { Object.assign(t, { title, desc, segment, priority, deadline, assignees, dependsOn }); }
+    if (t) { Object.assign(t, { title, desc, segment, priority, deadline, assignees, dependsOn, campaignId }); }
     if (!DEMO_MODE()) {
       showLoading('Ukládám úkol...');
-      try { await apiCall('updateTask', { id: editId, title, desc, segment, priority, deadline, assignees, dependsOn }); }
+      try { await apiCall('updateTask', Object.assign({ id: editId, title, desc, segment, priority, deadline, assignees, dependsOn }, mkBackendReady ? { campaignId } : {})); }
       catch(e) { hideLoading(); showToast('Chyba: ' + e.message, 'error'); return; }
       hideLoading();
     }
     closeTaskModal(); renderTasks();
     showToast('Úkol upraven', 'success');
   } else {
-    const newTask = { id: 'task_'+Date.now(), title, desc, segment, priority, status: 'todo', assignees, dependsOn, deadline, createdBy: currentUser?.id || '', createdByName: currentUser?.name || '', createdAt: new Date().toISOString(), completedAt: '', attachments: [] };
+    const newTask = { id: 'task_'+Date.now(), title, desc, segment, priority, status: 'todo', assignees, dependsOn, deadline, createdBy: currentUser?.id || '', createdByName: currentUser?.name || '', createdAt: new Date().toISOString(), completedAt: '', attachments: [], campaignId };
     if (DEMO_MODE()) {
       tasks.push(newTask); closeTaskModal(); renderTasks();
       if (activeTab === 'overview') renderOverview();
@@ -2447,7 +2660,7 @@ async function saveTask() {
     }
     showLoading('Zadávám úkol...');
     try {
-      const res = await apiCall('addTask', { title, desc, segment, priority, status: 'todo', assignees, dependsOn, deadline, createdBy: currentUser?.id || '', createdByName: currentUser?.name || '' });
+      const res = await apiCall('addTask', { title, desc, segment, priority, status: 'todo', assignees, dependsOn, deadline, createdBy: currentUser?.id || '', createdByName: currentUser?.name || '', campaignId });
       newTask.id = res.id;
       tasks.push(newTask);
       hideLoading();
@@ -4882,6 +5095,949 @@ async function deleteRequest(id) {
 // ============================================================
 // DEMO DATA
 // ============================================================
+// ============================================================
+// MARKETINGOVÝ KALENDÁŘ
+// Roční plán kampaní po službách + týdenní úkoly + šablony.
+// Úkoly kampaní jsou běžné úkoly (tasks) s polem campaignId, takže mají
+// detail, komentáře, přílohy, notifikace a urgence jako ostatní úkoly.
+// ============================================================
+const MK_SERVICES = [
+  { key:'Hotel',            color:'#2c5a7a', bg:'#e6eef4' },
+  { key:'Wellness & spa',   color:'#5b6f43', bg:'#eef2e4' },
+  { key:'Euphemia',         color:'#876012', bg:'#f6efdf' },
+  { key:'Tenis & akademie', color:'#6a3a82', bg:'#efe7f4' },
+  { key:'Eventy & firmy',   color:'#364c93', bg:'#e7eaf5' },
+  { key:'Svatby',           color:'#97385a', bg:'#f6e8ec' },
+  { key:'Členství',         color:'#13302e', bg:'#e4ebe9' },
+  { key:'Vouchery',         color:'#8a6238', bg:'#f3ebdf' },
+  { key:'Vista Park',       color:'#46553a', bg:'#e9ece2' },
+  { key:'Celá Vista',       color:'#5f6357', bg:'#efeadf' }
+];
+const MK_OTHER = { key:'Ostatní', color:'#5f6357', bg:'#efeadf' };
+const MK_STATUSES = [
+  { key:'planned',   label:'Plán' },
+  { key:'preparing', label:'Příprava' },
+  { key:'running',   label:'Běží' },
+  { key:'done',      label:'Hotovo' },
+  { key:'cancelled', label:'Zrušeno' }
+];
+const MK_CHANNELS = ['Meta (FB, IG)', 'Google Ads', 'E-mail', 'Web', 'PR a média', 'Influenceři', 'Partneři', 'Tisk a outdoor', 'Recepce a on-site'];
+const MK_MONTHS = ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
+const MK_MONTHS_SHORT = ['Led','Úno','Bře','Dub','Kvě','Čvn','Čvc','Srp','Zář','Říj','Lis','Pro'];
+const MK_DAYS = ['Po','Út','St','Čt','Pá','So','Ne'];
+
+let campaigns = [], campaignTemplates = [];
+let mkBackendReady = true;          // false = server ještě nemá nový Code.gs
+let mkView = 'year';                // 'year' | 'week' | 'templates'
+let mkYear = new Date().getFullYear();
+let mkWeekStart = null;             // Date (pondělí)
+let mkWeekPerson = '';
+let currentCampaignId = null;
+let campAttachFile = null;
+let mkCampChannels = new Set();
+let mkGenState = null;              // { campaignId, templateId, rows:[...] }
+let mkTplState = null;              // { id, title, service, durationDays, items:[...] }
+let mkPendingTemplateId = '';       // šablona vybraná při zakládání kampaně
+
+// ---------- práva ----------
+function mkIsManager() { return isOwner || isAdmin; }
+function mkCanEdit() {
+  if (isOwner || isAdmin || isSegmentManager) return true;
+  return String(currentUser?.dept || '').toLowerCase() === 'marketing';
+}
+function mkCanTouchTask(t) {
+  if (!t) return false;
+  const uid = currentUser?.id || '';
+  return isOwner || isAdmin || mkCanEdit() || t.createdBy === uid || (t.assignees || []).includes(uid);
+}
+
+// ---------- datumy (vše lokálně, Praha) ----------
+function mkPad(n) { return String(n).padStart(2, '0'); }
+function mkYmd(d) { return d.getFullYear() + '-' + mkPad(d.getMonth() + 1) + '-' + mkPad(d.getDate()); }
+function mkParse(s) {
+  if (!s) return null;
+  if (s instanceof Date) return new Date(s.getFullYear(), s.getMonth(), s.getDate());
+  s = String(s);
+  if (s.indexOf('T') >= 0 || s.length > 10) {
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  const p = s.split('-').map(Number);
+  if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+function mkNorm(s) { const d = mkParse(s); return d ? mkYmd(d) : ''; }
+function mkAddDays(d, n) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+function mkMonday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function mkIsoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+}
+function mkDayDiff(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000); }
+function mkTodayYmd() { return mkYmd(new Date()); }
+function mkTaskDay(t) { return t && t.deadline ? mkNorm(t.deadline) : ''; }
+function mkDeadlineIso(ymd) { const d = mkParse(ymd); if (!d) return ''; d.setHours(23, 59, 59, 0); return d.toISOString(); }
+function mkFmtDay(ymd) { const d = mkParse(ymd); return d ? d.getDate() + '. ' + (d.getMonth() + 1) + '.' : ''; }
+function mkFmtDayLong(ymd) { const d = mkParse(ymd); return d ? d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear() : ''; }
+function mkFmtRange(a, b) {
+  const da = mkParse(a), db = mkParse(b);
+  if (!da || !db) return '';
+  if (a === b) return mkFmtDayLong(a);
+  if (da.getFullYear() === db.getFullYear()) return mkFmtDay(a) + ' až ' + mkFmtDayLong(b);
+  return mkFmtDayLong(a) + ' až ' + mkFmtDayLong(b);
+}
+function mkWeekday(ymd) { const d = mkParse(ymd); return d ? MK_DAYS[(d.getDay() + 6) % 7] : ''; }
+
+// ---------- pomocné ----------
+function mkService(key) { return MK_SERVICES.find(s => s.key === key) || Object.assign({}, MK_OTHER, { key: key || MK_OTHER.key }); }
+function mkStatusLabel(k) { const s = MK_STATUSES.find(x => x.key === k); return s ? s.label : k; }
+function mkCampTasks(cid) { return tasks.filter(t => t.campaignId === cid); }
+function mkCampProgress(cid) { const l = mkCampTasks(cid); const done = l.filter(t => t.status === 'done').length; return { done, total: l.length, pct: l.length ? Math.round(done / l.length * 100) : 0 }; }
+function mkEmpName(id) { const e = employees.find(x => x.id === id); return e ? e.name : ''; }
+function mkMarketingTasks() { return tasks.filter(t => t.campaignId || t.segment === 'Marketing'); }
+function mkSvcChip(key) { const s = mkService(key); return `<span class="mk-svc-chip" style="background:${s.bg};color:${s.color}"><span class="mk-svc-dot" style="background:${s.color}"></span>${esc(s.key)}</span>`; }
+function mkStatusPill(k) { return `<span class="mk-st ${esc(k)}">${esc(mkStatusLabel(k))}</span>`; }
+function mkFmtMoney(n) { if (n === '' || n === null || n === undefined) return '—'; return Number(n).toLocaleString('cs-CZ') + ' Kč'; }
+function mkNotReady() {
+  if (DEMO_MODE() || mkBackendReady) return false;
+  showToast('Backend portálu ještě není aktualizovaný (Code.gs). Kampaně zatím nejde uložit.', 'error');
+  return true;
+}
+function mkModalOpen(id) { const el = document.getElementById(id); return !!(el && el.classList.contains('open')); }
+
+// Svátky a sezónní milníky v roce
+function mkEaster(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, month - 1, day);
+}
+function mkNthWeekday(y, month, weekday, n) { const d = new Date(y, month, 1); let c = 0; while (true) { if (d.getDay() === weekday && ++c === n) return new Date(d); d.setDate(d.getDate() + 1); } }
+function mkMilestones(y) {
+  const bf = mkNthWeekday(y, 10, 4, 4); bf.setDate(bf.getDate() + 1);
+  return [
+    { d: new Date(y, 1, 14), t: 'Valentýn' },
+    { d: new Date(y, 2, 8), t: 'MDŽ' },
+    { d: mkEaster(y), t: 'Velikonoce' },
+    { d: mkNthWeekday(y, 4, 0, 2), t: 'Den matek' },
+    { d: mkNthWeekday(y, 5, 0, 3), t: 'Den otců' },
+    { d: new Date(y, 6, 1), t: 'Prázdniny' },
+    { d: bf, t: 'Black Friday' },
+    { d: new Date(y, 11, 5), t: 'Mikuláš' },
+    { d: new Date(y, 11, 24), t: 'Vánoce' }
+  ].map(m => ({ ymd: mkYmd(m.d), t: m.t }));
+}
+
+// ============================================================
+// RENDER — hlavní
+// ============================================================
+function renderMarketing() {
+  if (!mkWeekStart) mkWeekStart = mkMonday(new Date());
+  if (mkView === 'templates' && !mkCanEdit()) mkView = 'year';
+  const newBtn = document.getElementById('mk-new-btn');
+  if (newBtn) newBtn.style.display = mkCanEdit() ? '' : 'none';
+  const banner = document.getElementById('mk-banner');
+  if (banner) banner.innerHTML = (!DEMO_MODE() && !mkBackendReady && mkCanEdit())
+    ? '<div class="modal-hint mk-banner">Kalendář je připravený, ale backend portálu ještě nemá novou verzi (Code.gs v Apps Script). Do té doby jde kalendář jen prohlížet.</div>' : '';
+  renderMkToolbar();
+  if (mkView === 'year') renderMkYear();
+  else if (mkView === 'week') renderMkWeek();
+  else renderMkTemplates();
+}
+
+function mkSetView(v) { mkView = v; renderMarketing(); }
+function mkShiftYear(n) { mkYear += n; renderMarketing(); }
+function mkShiftWeek(n) { mkWeekStart = mkAddDays(mkWeekStart, 7 * n); renderMarketing(); }
+function mkGoToday() { mkWeekStart = mkMonday(new Date()); mkYear = new Date().getFullYear(); renderMarketing(); }
+function mkOpenWeekOf(ymd) { const d = mkParse(ymd); if (!d) return; mkWeekStart = mkMonday(d); mkView = 'week'; renderMarketing(); }
+
+function renderMkToolbar() {
+  const el = document.getElementById('mk-toolbar');
+  if (!el) return;
+  const views = [['year', 'Rok'], ['week', 'Týden']];
+  if (mkCanEdit()) views.push(['templates', 'Šablony']);
+  let nav = '';
+  if (mkView === 'year') {
+    nav = `<div class="mk-nav"><button class="mk-nav-btn" onclick="mkShiftYear(-1)" aria-label="Předchozí rok">‹</button><span class="mk-nav-label">${mkYear}</span><button class="mk-nav-btn" onclick="mkShiftYear(1)" aria-label="Další rok">›</button>${mkYear !== new Date().getFullYear() ? '<button class="btn-sm secondary" onclick="mkGoToday()" style="padding:7px 14px;font-size:12px">Letos</button>' : ''}</div>`;
+  } else if (mkView === 'week') {
+    const end = mkAddDays(mkWeekStart, 6);
+    const isNow = mkYmd(mkWeekStart) === mkYmd(mkMonday(new Date()));
+    nav = `<div class="mk-nav"><button class="mk-nav-btn" onclick="mkShiftWeek(-1)" aria-label="Předchozí týden">‹</button><span class="mk-nav-label">Týden ${mkIsoWeek(mkWeekStart)} <span class="mk-nav-sub">${mkFmtDay(mkYmd(mkWeekStart))} až ${mkFmtDayLong(mkYmd(end))}</span></span><button class="mk-nav-btn" onclick="mkShiftWeek(1)" aria-label="Další týden">›</button>${!isNow ? '<button class="btn-sm secondary" onclick="mkGoToday()" style="padding:7px 14px;font-size:12px">Tento týden</button>' : ''}</div>`;
+  }
+  let right = '';
+  if (mkView === 'week') {
+    const opts = ['<option value="">Všichni</option>', '<option value="__me__">Jen moje úkoly</option>']
+      .concat(employees.map(e => `<option value="${escAttr(e.id)}">${esc(e.name)}</option>`)).join('');
+    right = `<select class="filter-select" id="mk-week-person" onchange="mkWeekPerson=this.value;renderMarketing()">${opts}</select>`;
+  } else if (mkView === 'templates') {
+    right = '<button class="btn-sm secondary" onclick="openMkTemplateEditor()">+ Nová šablona</button>';
+  }
+  el.innerHTML = `<div class="mk-seg">${views.map(v => `<button class="${mkView === v[0] ? 'active' : ''}" onclick="mkSetView('${v[0]}')">${v[1]}</button>`).join('')}</div>${nav}<div class="mk-spacer"></div>${right}`;
+  const sel = document.getElementById('mk-week-person');
+  if (sel) sel.value = mkWeekPerson;
+}
+
+// ---------- ROK ----------
+function mkServiceRows(list) {
+  const rows = MK_SERVICES.map(s => s.key);
+  list.forEach(c => { const k = c.service || MK_OTHER.key; if (rows.indexOf(k) < 0) rows.push(k); });
+  return rows;
+}
+function renderMkYear() {
+  const el = document.getElementById('mk-content');
+  const y0 = new Date(mkYear, 0, 1), y1 = new Date(mkYear, 11, 31);
+  const days = mkDayDiff(y0, y1) + 1;
+  const pctOf = d => Math.max(0, Math.min(100, mkDayDiff(y0, d) / days * 100));
+  const inYear = campaigns.filter(c => {
+    const s = mkParse(c.startDate), e = mkParse(c.endDate);
+    return s && e && e >= y0 && s <= y1;
+  }).sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+  const sub = document.getElementById('mk-subtitle');
+  if (sub) {
+    const running = inYear.filter(c => c.status === 'running').length;
+    sub.textContent = `${inYear.length} ${plural(inYear.length, 'kampaň', 'kampaně', 'kampaní')} v roce ${mkYear}` + (running ? ` · ${running} právě běží` : '');
+  }
+  const editable = mkCanEdit();
+  // mřížka měsíců
+  let grid = '';
+  for (let m = 0; m < 12; m++) {
+    const l = pctOf(new Date(mkYear, m, 1)), r = m < 11 ? pctOf(new Date(mkYear, m + 1, 1)) : 100;
+    grid += `<div class="mk-g-month${m % 2 ? ' alt' : ''}" style="left:${l}%;width:${r - l}%;${m === 0 ? 'border-left:none' : ''}"></div>`;
+  }
+  const today = new Date();
+  const todayLine = today.getFullYear() === mkYear ? `<div class="mk-today" style="left:${pctOf(today)}%"></div>` : '';
+  // hlavička: měsíce + milníky
+  let head = grid;
+  for (let m = 0; m < 12; m++) head += `<div class="mk-g-mlabel" style="left:${pctOf(new Date(mkYear, m, 1))}%">${MK_MONTHS_SHORT[m]}</div>`;
+  mkMilestones(mkYear).forEach((ms, i) => {
+    head += `<div class="mk-ms${i % 2 ? ' low' : ''}" style="left:${pctOf(mkParse(ms.ymd))}%" title="${escAttr(ms.t + ' · ' + mkFmtDayLong(ms.ymd))}"><i></i><span>${esc(ms.t)}</span></div>`;
+  });
+  head += todayLine;
+  let html = `<div class="mk-gantt"><div class="mk-g-row mk-g-head"><div class="mk-g-label"><span class="mk-faint" style="font-weight:600">Služba</span></div><div class="mk-g-track">${head}</div></div>`;
+  mkServiceRows(inYear).forEach(svcKey => {
+    const svc = mkService(svcKey);
+    const list = inYear.filter(c => (c.service || MK_OTHER.key) === svcKey);
+    if (svcKey === MK_OTHER.key && !list.length) return;
+    // rozdělení do pruhů, ať se kampaně nepřekrývají
+    const lanes = [];
+    const placed = list.map(c => {
+      const s = mkParse(c.startDate), e = mkParse(c.endDate);
+      let lane = lanes.findIndex(end => end < s);
+      if (lane < 0) { lane = lanes.length; lanes.push(e); } else lanes[lane] = e;
+      return { c, s, e, lane };
+    });
+    const h = Math.max(1, lanes.length) * 30 + 10;
+    let bars = '';
+    placed.forEach(p => {
+      const s = p.s < y0 ? y0 : p.s, e = p.e > y1 ? y1 : p.e;
+      const left = pctOf(s), width = Math.max(0.7, (mkDayDiff(s, e) + 1) / days * 100);
+      const prog = mkCampProgress(p.c.id);
+      const cls = `mk-bar st-${esc(p.c.status || 'planned')}${p.s < y0 ? ' clip-l' : ''}${p.e > y1 ? ' clip-r' : ''}`;
+      const tip = `${p.c.title} · ${mkFmtRange(p.c.startDate, p.c.endDate)} · ${mkStatusLabel(p.c.status)}${prog.total ? ' · úkoly ' + prog.done + '/' + prog.total : ''}`;
+      bars += `<div class="${cls}" style="left:${left}%;width:${width}%;top:${p.lane * 30 + 6}px;--c:${svc.color};--bg:${svc.bg}" title="${escAttr(tip)}" onclick="event.stopPropagation();openCampaignDetail('${escAttr(p.c.id)}')">${prog.total ? `<div class="mk-bar-fill" style="width:${prog.pct}%"></div>` : ''}<span>${esc(p.c.title)}</span></div>`;
+    });
+    html += `<div class="mk-g-row"><div class="mk-g-label"><span class="mk-svc-dot" style="background:${svc.color}"></span><span>${esc(svc.key)}</span></div>` +
+      `<div class="mk-g-track${editable ? ' editable' : ''}" style="height:${h}px" ${editable ? `onclick="mkTrackClick(event,'${escAttr(svc.key)}')" title="Kliknutím do volného místa založíte kampaň"` : ''}>${grid}${todayLine}${bars}</div></div>`;
+  });
+  html += '</div>';
+  html += `<div class="mk-legend">${MK_STATUSES.map(s => `<span class="mk-legend-item"><span class="mk-bar st-${s.key}"></span>${s.label}</span>`).join('')}<span class="mk-legend-item"><span style="width:2px;height:14px;background:var(--danger);opacity:.5;display:inline-block"></span>Dnes</span><span class="mk-legend-item">Spodní linka v pruhu = splněné úkoly</span></div>`;
+  // seznam
+  html += `<div class="mk-h3">Kampaně ${mkYear}</div>`;
+  if (!inYear.length) {
+    html += `<div class="mk-card"><div class="empty-state"><h3>Rok ${mkYear} je zatím prázdný</h3><p>${editable ? 'Klikněte na „Nová kampaň“ nebo do volného místa v kalendáři.' : 'Zatím nejsou naplánované žádné kampaně.'}</p></div></div>`;
+  } else {
+    html += '<div class="mk-card">' + inYear.map(c => mkCampRowHtml(c)).join('') + '</div>';
+  }
+  el.innerHTML = html;
+}
+function mkCampRowHtml(c) {
+  const svc = mkService(c.service);
+  const prog = mkCampProgress(c.id);
+  const owner = mkEmpName(c.ownerId);
+  return `<div class="mk-camp-row" onclick="openCampaignDetail('${escAttr(c.id)}')">
+    <div class="mk-camp-title"><span class="mk-svc-dot" style="background:${svc.color}"></span><span>${esc(c.title)}</span></div>
+    <div class="mk-muted mk-hide-m">${mkFmtRange(c.startDate, c.endDate)}<div class="mk-faint">${esc(svc.key)}</div></div>
+    <div class="mk-muted mk-hide-m">${owner ? esc(owner) : '<span class="mk-faint">bez odpovědné osoby</span>'}</div>
+    <div class="mk-hide-m">${prog.total ? `<div class="mk-prog"><div style="width:${prog.pct}%"></div></div><div class="mk-prog-txt">${prog.done} z ${prog.total} úkolů</div>` : '<span class="mk-faint">bez úkolů</span>'}</div>
+    <div style="text-align:right">${mkStatusPill(c.status)}</div>
+  </div>`;
+}
+function mkTrackClick(ev, svcKey) {
+  if (!mkCanEdit()) return;
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const frac = Math.max(0, Math.min(0.9999, (ev.clientX - rect.left) / rect.width));
+  const y0 = new Date(mkYear, 0, 1);
+  const days = mkDayDiff(y0, new Date(mkYear, 11, 31)) + 1;
+  const start = mkAddDays(y0, Math.floor(frac * days));
+  openCampaignModal(null, { service: svcKey, startDate: mkYmd(start), endDate: mkYmd(mkAddDays(start, 13)) });
+}
+
+// ---------- TÝDEN ----------
+function mkTaskRowHtml(t, opts) {
+  opts = opts || {};
+  const day = mkTaskDay(t);
+  const today = mkTodayYmd();
+  const over = t.status !== 'done' && day && day < today;
+  const who = (t.assignees || []).map(mkEmpName).filter(Boolean);
+  const cmt = comments.filter(c => c.taskId === t.id && (c.entityType === 'task' || !c.entityType)).length;
+  const att = (t.attachments || []).length;
+  const camp = opts.showCampaign && t.campaignId ? campaigns.find(c => c.id === t.campaignId) : null;
+  const canTouch = mkCanTouchTask(t);
+  const dayTxt = day ? `${mkWeekday(day)} ${mkFmtDay(day)}` : 'bez termínu';
+  return `<div class="mk-task${t.status === 'done' ? ' done' : ''}${over ? ' over' : ''}">
+    <button class="mk-check" ${canTouch ? '' : 'disabled'} title="${canTouch ? (t.status === 'done' ? 'Vrátit mezi nehotové' : 'Označit jako hotové') : 'Úkol může odškrtnout jen řešitel nebo vedení'}" onclick="mkToggleDone('${escAttr(t.id)}')">✓</button>
+    <div class="mk-task-main" onclick="openTaskDetail('${escAttr(t.id)}')">
+      <div class="mk-task-title">${esc(t.title)}</div>
+      <div class="mk-task-sub">
+        <span class="mk-day-m">${esc(dayTxt)}</span>
+        ${camp ? `<span>${esc(camp.title)}</span>` : ''}
+        <span>${who.length ? esc(who.join(', ')) : 'nepřiřazeno'}</span>
+        ${t.status !== 'done' && t.status !== 'todo' ? `<span>${esc(statusCz(t.status))}</span>` : ''}
+        ${cmt ? `<span title="Komentáře">💬 ${cmt}</span>` : ''}
+        ${att ? `<span title="Přílohy">📎 ${att}</span>` : ''}
+      </div>
+    </div>
+    <div class="mk-task-day">${esc(dayTxt)}</div>
+    ${t.priority === 'high' && t.status !== 'done' ? '<span class="mk-st cancelled" title="Vysoká priorita">!</span>' : '<span></span>'}
+  </div>`;
+}
+function mkPersonFilter(list) {
+  const uid = currentUser?.id || '';
+  if (mkWeekPerson === '__me__') return list.filter(t => (t.assignees || []).includes(uid));
+  if (mkWeekPerson) return list.filter(t => (t.assignees || []).includes(mkWeekPerson));
+  return list;
+}
+function renderMkWeek() {
+  const el = document.getElementById('mk-content');
+  const ws = mkYmd(mkWeekStart), we = mkYmd(mkAddDays(mkWeekStart, 6));
+  const today = mkTodayYmd();
+  const all = mkPersonFilter(mkMarketingTasks());
+  const week = all.filter(t => { const d = mkTaskDay(t); return d >= ws && d <= we; })
+    .sort((a, b) => mkTaskDay(a).localeCompare(mkTaskDay(b)) || (a.status === 'done') - (b.status === 'done'));
+  const isCurrent = ws <= today && today <= we;
+  const overdueOld = isCurrent ? all.filter(t => { const d = mkTaskDay(t); return d && d < ws && t.status !== 'done'; }).sort((a, b) => mkTaskDay(a).localeCompare(mkTaskDay(b))) : [];
+  const overdueAll = all.filter(t => { const d = mkTaskDay(t); return d && d < today && t.status !== 'done'; }).length;
+  const running = campaigns.filter(c => c.status !== 'cancelled' && c.startDate <= we && c.endDate >= ws).sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const done = week.filter(t => t.status === 'done').length;
+  const sub = document.getElementById('mk-subtitle');
+  if (sub) sub.textContent = `Týden ${mkIsoWeek(mkWeekStart)} · ${week.length} ${plural(week.length, 'úkol', 'úkoly', 'úkolů')}, hotovo ${done}`;
+  let html = `<div class="mk-stats">
+    <div class="mk-stat"><div class="mk-stat-label">Úkoly v týdnu</div><div class="mk-stat-val">${week.length}</div></div>
+    <div class="mk-stat"><div class="mk-stat-label">Hotovo</div><div class="mk-stat-val">${done}${week.length ? `<span style="font-size:15px;color:var(--ink-faint);font-family:var(--sans)"> · ${Math.round(done / week.length * 100)} %</span>` : ''}</div></div>
+    <div class="mk-stat"><div class="mk-stat-label">Po termínu celkem</div><div class="mk-stat-val${overdueAll ? ' danger' : ''}">${overdueAll}</div></div>
+    <div class="mk-stat"><div class="mk-stat-label">Kampaně v týdnu</div><div class="mk-stat-val">${running.length}</div></div>
+  </div>`;
+  if (running.length) {
+    html += '<div class="mk-chiprow"><span class="mk-faint" style="margin-right:4px">Probíhající kampaně:</span>' + running.map(c => {
+      const s = mkService(c.service);
+      return `<button class="mk-run-chip" onclick="openCampaignDetail('${escAttr(c.id)}')"><span class="mk-svc-dot" style="background:${s.color}"></span>${esc(c.title)} <span class="mk-faint">${mkFmtDay(c.startDate)} až ${mkFmtDay(c.endDate)}</span></button>`;
+    }).join('') + '</div>';
+  }
+  if (overdueOld.length) {
+    html += `<div class="mk-card"><div class="mk-group-head danger"><span class="mk-group-title static">Po termínu z předchozích týdnů</span><span class="mk-faint">${overdueOld.length}</span></div>${overdueOld.map(t => mkTaskRowHtml(t, { showCampaign: true })).join('')}</div>`;
+  }
+  if (!week.length) {
+    html += `<div class="mk-card"><div class="empty-state"><h3>Na tento týden nejsou žádné úkoly</h3><p>Úkoly vznikají v detailu kampaně, ručně nebo ze šablony.</p></div></div>`;
+  } else {
+    const groups = {};
+    const order = [];
+    week.forEach(t => {
+      const k = t.campaignId && campaigns.find(c => c.id === t.campaignId) ? t.campaignId : '__none__';
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(t);
+    });
+    order.sort((a, b) => (a === '__none__') - (b === '__none__'));
+    order.forEach(k => {
+      const list = groups[k];
+      const d = list.filter(t => t.status === 'done').length;
+      if (k === '__none__') {
+        html += `<div class="mk-card"><div class="mk-group-head"><span class="mk-group-title static">Mimo kampaň</span><span class="mk-faint">segment Marketing · ${d} z ${list.length} hotovo</span></div>${list.map(t => mkTaskRowHtml(t)).join('')}</div>`;
+      } else {
+        const c = campaigns.find(x => x.id === k);
+        html += `<div class="mk-card"><div class="mk-group-head">${mkSvcChip(c.service)}<span class="mk-group-title" onclick="openCampaignDetail('${escAttr(c.id)}')">${esc(c.title)}</span>${mkStatusPill(c.status)}<span class="mk-faint">${d} z ${list.length} hotovo</span></div>${list.map(t => mkTaskRowHtml(t)).join('')}</div>`;
+      }
+    });
+  }
+  el.innerHTML = html;
+}
+
+async function mkToggleDone(taskId) {
+  const t = tasks.find(x => x.id === taskId);
+  if (!t || !mkCanTouchTask(t)) return;
+  const prev = t.status;
+  const next = t.status === 'done' ? 'todo' : 'done';
+  t.status = next;
+  if (next === 'done') t.completedAt = new Date().toISOString();
+  t.statusChangedAt = new Date().toISOString();
+  mkRefreshViews();
+  if (DEMO_MODE()) { showToast(next === 'done' ? 'Hotovo' : 'Vráceno mezi nehotové', 'success'); return; }
+  try {
+    await apiCall('updateTaskStatus', { id: taskId, status: next, changedByName: currentUser?.name || '' });
+    showToast(next === 'done' ? 'Úkol hotový' : 'Vráceno mezi nehotové', 'success');
+  } catch (e) {
+    t.status = prev;
+    mkRefreshViews();
+    showToast('Chyba: ' + e.message, 'error');
+  }
+}
+
+// Obnoví marketingové pohledy po změně úkolů (volá se i z renderTasks).
+function mkRefreshViews() {
+  if (activeTab === 'marketing') renderMarketing();
+  if (currentCampaignId && mkModalOpen('campaign-detail-modal')) openCampaignDetail(currentCampaignId, true);
+  if (activeTab === 'tasks' && typeof renderTasks === 'function') renderTasksOnly();
+}
+
+// ---------- ŠABLONY (přehled) ----------
+function renderMkTemplates() {
+  const el = document.getElementById('mk-content');
+  const sub = document.getElementById('mk-subtitle');
+  if (sub) sub.textContent = `${campaignTemplates.length} ${plural(campaignTemplates.length, 'šablona', 'šablony', 'šablon')} úkolů pro opakované kampaně`;
+  if (!campaignTemplates.length) {
+    el.innerHTML = '<div class="mk-card"><div class="empty-state"><h3>Zatím žádné šablony</h3><p>Šablona je sada úkolů s termíny vůči začátku nebo konci kampaně.</p></div></div>';
+    return;
+  }
+  el.innerHTML = '<div class="mk-card">' + campaignTemplates.map(t => {
+    const items = (t.items || []).slice().sort((a, b) => mkTplSortKey(a) - mkTplSortKey(b));
+    const first = items[0], last = items[items.length - 1];
+    const span = first && last ? `${mkTplOffsetLabel(first)} až ${mkTplOffsetLabel(last)}` : '';
+    return `<div class="mk-tpl-card">
+      <div class="mk-camp-title"><span>${esc(t.title)}</span></div>
+      ${t.service ? mkSvcChip(t.service) : '<span class="mk-faint">pro jakoukoli službu</span>'}
+      <span class="mk-muted">${items.length} ${plural(items.length, 'úkol', 'úkoly', 'úkolů')}${span ? ' · ' + esc(span) : ''}</span>
+      <button class="btn-sm secondary" onclick="openMkTemplateEditor('${escAttr(t.id)}')">Upravit</button>
+      <button class="btn-sm danger" onclick="deleteMkTemplate('${escAttr(t.id)}')">Smazat</button>
+    </div>`;
+  }).join('') + '</div>';
+}
+function mkTplSortKey(it) { return (it.anchor === 'end' ? 100000 : 0) + (parseInt(it.offset) || 0); }
+function mkTplOffsetLabel(it) {
+  const o = parseInt(it.offset) || 0;
+  const base = it.anchor === 'end' ? 'konec' : 'start';
+  if (o === 0) return base;
+  return base + (o > 0 ? ' +' : ' −') + Math.abs(o) + ' d';
+}
+
+// ============================================================
+// DETAIL KAMPANĚ
+// ============================================================
+function openCampaignDetail(cid, keepScroll) {
+  const c = campaigns.find(x => x.id === cid);
+  if (!c) { closeCampaignDetail(); return; }
+  currentCampaignId = cid;
+  const box = document.getElementById('campaign-detail-content');
+  const overlay = document.getElementById('campaign-detail-modal');
+  const scroll = overlay.scrollTop;
+  const draft = document.getElementById('camp-comment-input')?.value || '';
+  const svc = mkService(c.service);
+  const prog = mkCampProgress(cid);
+  const editable = mkCanEdit();
+  const owner = mkEmpName(c.ownerId);
+  const list = mkCampTasks(cid).slice().sort((a, b) => (mkTaskDay(a) || '9999').localeCompare(mkTaskDay(b) || '9999'));
+  // úkoly po týdnech
+  let taskHtml = '';
+  if (!list.length) {
+    taskHtml = `<div class="mk-empty">Kampaň zatím nemá žádné úkoly.${editable ? ' Přidejte je ručně nebo ze šablony.' : ''}</div>`;
+  } else {
+    let lastKey = null;
+    list.forEach(t => {
+      const d = mkTaskDay(t);
+      const key = d ? mkYmd(mkMonday(mkParse(d))) : 'none';
+      if (key !== lastKey) {
+        lastKey = key;
+        if (key === 'none') taskHtml += '<div class="mk-week-label">Bez termínu</div>';
+        else { const m = mkParse(key); taskHtml += `<div class="mk-week-label">Týden ${mkIsoWeek(m)} · ${mkFmtDay(key)} až ${mkFmtDayLong(mkYmd(mkAddDays(m, 6)))}</div>`; }
+      }
+      taskHtml += mkTaskRowHtml(t);
+    });
+  }
+  const cmts = comments.filter(cm => cm.taskId === cid && cm.entityType === 'campaign').sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+  const cmtHtml = cmts.length ? cmts.map(cm => `
+    <div class="comment"><div class="comment-avatar">${initials(cm.authorName)}</div><div class="comment-body">
+      <div class="comment-head"><span class="comment-author">${esc(cm.authorName)}</span><span class="comment-time">${fmtDateTime(cm.createdAt)}</span></div>
+      <div class="comment-text">${esc(cm.text)}</div></div></div>`).join('') : '<p class="mk-faint">Zatím žádné komentáře.</p>';
+  const atts = (c.attachments || []);
+  const attHtml = atts.length ? atts.map(a => `<div class="attachment-item">📎 <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a><span style="color:var(--ink-faint);font-size:11px;margin-left:auto">${a.uploadedByName ? esc(a.uploadedByName) + ' · ' : ''}${fmtDate(a.uploadedAt)}</span></div>`).join('') : '<span class="mk-faint">Zatím žádné dokumenty.</span>';
+  box.innerHTML = `
+    <div class="mk-detail-head">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${mkSvcChip(c.service)}${mkStatusPill(c.status)}</div>
+        <div class="mk-detail-title">${esc(c.title)}</div>
+      </div>
+      <button class="btn-icon" onclick="closeCampaignDetail()" title="Zavřít">✕</button>
+    </div>
+    <div class="task-detail-row">
+      <div class="tdr-item"><div class="tdr-label">Termín</div><div class="tdr-value">${mkFmtRange(c.startDate, c.endDate)}</div></div>
+      <div class="tdr-item"><div class="tdr-label">Odpovědná osoba</div><div class="tdr-value">${owner ? esc(owner) : '—'}</div></div>
+      <div class="tdr-item"><div class="tdr-label">Cíl</div><div class="tdr-value">${c.goal ? esc(c.goal) : '—'}</div></div>
+      ${mkIsManager() ? `<div class="tdr-item"><div class="tdr-label">Rozpočet</div><div class="tdr-value">${mkFmtMoney(c.budget)}</div></div>` : ''}
+    </div>
+    ${(c.channels || []).length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${c.channels.map(ch => `<span class="chip" style="cursor:default;padding:5px 12px;font-size:12px">${esc(ch)}</span>`).join('')}</div>` : ''}
+    ${editable ? `<div class="mk-section" style="margin-top:14px"><div class="mk-section-title">Stav kampaně</div><div class="status-selector">${MK_STATUSES.map(s => `<button class="status-opt ${c.status === s.key ? 'active' : ''}" onclick="mkSetCampaignStatus('${escAttr(c.id)}','${s.key}')">${s.label}</button>`).join('')}</div></div>` : ''}
+    ${c.desc ? `<div class="mk-section"><div class="mk-section-title">Popis a zadání</div><div class="mk-text">${esc(c.desc)}</div></div>` : ''}
+    <div class="mk-section">
+      <div class="mk-section-title">Úkoly${prog.total ? ` · ${prog.done} z ${prog.total} hotovo` : ''}<span class="mk-spacer"></span>
+        ${editable ? `<button class="btn-sm secondary" style="padding:7px 13px;font-size:12px" onclick="openMkGenerator('${escAttr(c.id)}')">Úkoly ze šablony</button>` : ''}
+        ${editable ? `<button class="btn-sm primary" style="padding:7px 13px;font-size:12px" onclick="mkNewTaskForCampaign('${escAttr(c.id)}')">+ Úkol</button>` : ''}
+      </div>
+      ${prog.total ? `<div class="mk-prog" style="margin-bottom:12px"><div style="width:${prog.pct}%"></div></div>` : ''}
+      <div class="mk-card" style="margin:0;box-shadow:none">${taskHtml}</div>
+    </div>
+    ${c.results || editable ? `<div class="mk-section"><div class="mk-section-title">Vyhodnocení</div>${c.results ? `<div class="mk-text">${esc(c.results)}</div>` : '<span class="mk-faint">Doplňte po skončení kampaně přes „Upravit kampaň“.</span>'}</div>` : ''}
+    <div class="mk-section">
+      <div class="mk-section-title">Dokumenty (brief, kreativy, výsledky)</div>
+      <div class="attachments-list">${attHtml}</div>
+      <div style="margin-top:10px">
+        <input type="file" id="camp-attach-input" class="file-hidden" onchange="onCampAttachSelected(this)">
+        <button class="btn-sm secondary" onclick="document.getElementById('camp-attach-input').click()">📎 Nahrát dokument</button>
+        <span id="camp-attach-name" style="font-size:12px;color:var(--ink-faint);margin-left:8px"></span>
+      </div>
+    </div>
+    <div class="comments-section">
+      <div class="comments-title">Komentáře ke kampani (${cmts.length})</div>
+      <div>${cmtHtml}</div>
+      <div class="comment-input-row">
+        <input type="text" id="camp-comment-input" placeholder="Napsat komentář…" onkeydown="if(event.key==='Enter')postCampaignComment()">
+        <button class="btn-sm primary" onclick="postCampaignComment()">Odeslat</button>
+      </div>
+    </div>
+    <div class="modal-actions" style="border-top:1px solid var(--line);padding-top:18px;margin-top:22px">
+      <span class="mk-faint" style="margin-right:auto;align-self:center">${c.createdByName ? 'Založil(a) ' + esc(c.createdByName) + (c.createdAt ? ', ' + fmtDate(c.createdAt) : '') : ''}</span>
+      ${editable ? `<button class="btn-sm secondary" onclick="openCampaignModal('${escAttr(c.id)}')">Upravit kampaň</button>` : ''}
+      ${editable ? `<button class="btn-sm danger" onclick="deleteCampaign('${escAttr(c.id)}')">Smazat</button>` : ''}
+      <button class="btn-sm secondary" onclick="closeCampaignDetail()">Zavřít</button>
+    </div>`;
+  const inp = document.getElementById('camp-comment-input');
+  if (inp && draft) inp.value = draft;
+  overlay.classList.add('open');
+  if (keepScroll) overlay.scrollTop = scroll;
+}
+function closeCampaignDetail() {
+  document.getElementById('campaign-detail-modal').classList.remove('open');
+  currentCampaignId = null; campAttachFile = null;
+}
+
+async function mkSetCampaignStatus(cid, status) {
+  const c = campaigns.find(x => x.id === cid);
+  if (!c || c.status === status || !mkCanEdit() || mkNotReady()) return;
+  const prev = c.status;
+  c.status = status;
+  mkRefreshViews();
+  if (DEMO_MODE()) { showToast('Stav kampaně: ' + mkStatusLabel(status), 'success'); return; }
+  try {
+    const res = await apiCall('saveCampaign', mkCampaignPayload(c));
+    if (res.campaign) Object.assign(c, res.campaign, mkIsManager() ? {} : { budget: c.budget });
+    showToast('Stav kampaně: ' + mkStatusLabel(status), 'success');
+  } catch (e) { c.status = prev; showToast('Chyba: ' + e.message, 'error'); }
+  mkRefreshViews();
+}
+function mkCampaignPayload(c) {
+  const p = { id: c.id, title: c.title, service: c.service, startDate: c.startDate, endDate: c.endDate, status: c.status,
+    ownerId: c.ownerId || '', goal: c.goal || '', channels: c.channels || [], desc: c.desc || '', results: c.results || '' };
+  if (mkIsManager()) p.budget = c.budget === undefined ? '' : c.budget;
+  return p;
+}
+
+async function postCampaignComment() {
+  const input = document.getElementById('camp-comment-input');
+  const text = (input?.value || '').trim();
+  if (!text || !currentCampaignId) return;
+  const cid = currentCampaignId;
+  const cm = { id: 'cmt_' + Date.now(), taskId: cid, entityType: 'campaign', authorId: currentUser?.id || '', authorName: currentUser?.name || '', text, createdAt: new Date().toISOString() };
+  input.value = '';
+  if (!DEMO_MODE()) {
+    if (mkNotReady()) { input.value = text; return; }
+    try { await apiCall('addComment', { taskId: cid, entityType: 'campaign', authorId: cm.authorId, authorName: cm.authorName, text }); }
+    catch (e) { input.value = text; showToast('Komentář se nepodařilo uložit: ' + e.message, 'error'); return; }
+  }
+  comments.push(cm);
+  openCampaignDetail(cid, true);
+}
+
+function onCampAttachSelected(input) {
+  if (!input.files || !input.files[0]) return;
+  const f = input.files[0];
+  input.value = '';
+  if (f.size > 35 * 1024 * 1024) { showToast('Soubor je moc velký (max. 35 MB). Větší soubory dejte na Disk a vložte odkaz do komentáře.', 'error'); return; }
+  campAttachFile = f;
+  const n = document.getElementById('camp-attach-name');
+  if (n) n.textContent = f.name + ' · nahrávám…';
+  uploadCampaignAttachment();
+}
+async function uploadCampaignAttachment() {
+  if (!campAttachFile || !currentCampaignId) return;
+  const cid = currentCampaignId, file = campAttachFile;
+  const c = campaigns.find(x => x.id === cid);
+  if (!c) return;
+  if (DEMO_MODE()) {
+    c.attachments = (c.attachments || []).concat([{ name: file.name, url: '#', uploadedAt: new Date().toISOString(), uploadedByName: currentUser?.name || '' }]);
+    campAttachFile = null; openCampaignDetail(cid, true); showToast('Dokument přidán (demo)', 'success'); return;
+  }
+  if (mkNotReady()) { campAttachFile = null; openCampaignDetail(cid, true); return; }
+  showLoading('Nahrávám dokument…');
+  try {
+    const b64 = await fileToB64(file);
+    const res = await apiCall('addCampaignAttachment', { campaignId: cid, fileName: file.name, fileType: file.type, fileData: b64, uploadedByName: currentUser?.name || '' });
+    c.attachments = res.attachments || c.attachments;
+    showToast('Dokument nahrán', 'success');
+  } catch (e) { showToast('Chyba při nahrávání: ' + e.message, 'error'); }
+  hideLoading();
+  campAttachFile = null;
+  if (currentCampaignId === cid) openCampaignDetail(cid, true);
+}
+
+function mkNewTaskForCampaign(cid) {
+  const c = campaigns.find(x => x.id === cid);
+  if (!c) return;
+  openNewTask();
+  const sel = document.getElementById('task-campaign');
+  if (sel) { mkFillTaskCampaignSelect(cid); sel.value = cid; }
+  const seg = document.getElementById('task-segment');
+  if (seg) seg.value = 'Marketing';
+  if (c.ownerId && employees.some(e => e.id === c.ownerId)) {
+    taskSelAssignees = new Set([c.ownerId]);
+    buildPeoplePick();
+  }
+}
+function mkFillTaskCampaignSelect(selectedId) {
+  const sel = document.getElementById('task-campaign');
+  const wrap = document.getElementById('task-campaign-wrap');
+  if (!sel || !wrap) return;
+  const list = campaigns.filter(c => c.status !== 'cancelled' || c.id === selectedId).slice().sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+  sel.innerHTML = '<option value="">Bez kampaně</option>' + list.map(c => `<option value="${escAttr(c.id)}">${esc(c.title)} (${mkFmtDay(c.startDate)} až ${mkFmtDayLong(c.endDate)})</option>`).join('');
+  sel.value = selectedId || '';
+  wrap.style.display = list.length ? '' : 'none';
+}
+
+// ============================================================
+// FORMULÁŘ KAMPANĚ
+// ============================================================
+function openCampaignModal(cid, preset) {
+  if (!mkCanEdit()) return;
+  const c = cid ? campaigns.find(x => x.id === cid) : null;
+  preset = preset || {};
+  const today = new Date();
+  const src = c || {
+    title: '', service: preset.service || MK_SERVICES[0].key, status: 'planned',
+    startDate: preset.startDate || mkYmd(today), endDate: preset.endDate || mkYmd(mkAddDays(today, 13)),
+    ownerId: (currentUser && employees.some(e => e.id === currentUser.id)) ? currentUser.id : '',
+    goal: '', channels: [], budget: '', desc: '', results: ''
+  };
+  document.getElementById('campaign-modal-title').textContent = c ? 'Upravit kampaň' : 'Nová kampaň';
+  document.getElementById('camp-edit-id').value = c ? c.id : '';
+  document.getElementById('camp-title').value = src.title || '';
+  const svcSel = document.getElementById('camp-service');
+  const svcKeys = MK_SERVICES.map(s => s.key);
+  if (src.service && svcKeys.indexOf(src.service) < 0) svcKeys.push(src.service);
+  svcSel.innerHTML = svcKeys.map(k => `<option value="${escAttr(k)}">${esc(k)}</option>`).join('');
+  svcSel.value = src.service || MK_SERVICES[0].key;
+  const stSel = document.getElementById('camp-status');
+  stSel.innerHTML = MK_STATUSES.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
+  stSel.value = src.status || 'planned';
+  document.getElementById('camp-start').value = src.startDate || '';
+  document.getElementById('camp-end').value = src.endDate || '';
+  const own = document.getElementById('camp-owner');
+  own.innerHTML = '<option value="">Nevybráno</option>' + employees.map(e => `<option value="${escAttr(e.id)}">${esc(e.name)}${e.dept ? ' · ' + esc(e.dept) : ''}</option>`).join('');
+  own.value = src.ownerId && employees.some(e => e.id === src.ownerId) ? src.ownerId : '';
+  document.getElementById('camp-goal').value = src.goal || '';
+  mkCampChannels = new Set(src.channels || []);
+  const chWrap = document.getElementById('camp-channels');
+  const chAll = MK_CHANNELS.concat((src.channels || []).filter(x => MK_CHANNELS.indexOf(x) < 0));
+  chWrap.innerHTML = chAll.map(ch => `<div class="chip ${mkCampChannels.has(ch) ? 'selected' : ''}" data-ch="${escAttr(ch)}">${esc(ch)}</div>`).join('');
+  chWrap.onclick = ev => {
+    const chip = ev.target.closest('.chip'); if (!chip) return;
+    const ch = chip.dataset.ch;
+    if (mkCampChannels.has(ch)) { mkCampChannels.delete(ch); chip.classList.remove('selected'); } else { mkCampChannels.add(ch); chip.classList.add('selected'); }
+  };
+  document.getElementById('camp-budget-wrap').style.display = mkIsManager() ? '' : 'none';
+  document.getElementById('camp-budget').value = (src.budget === '' || src.budget === undefined || src.budget === null) ? '' : src.budget;
+  document.getElementById('camp-desc').value = src.desc || '';
+  document.getElementById('camp-results-wrap').style.display = c ? '' : 'none';
+  document.getElementById('camp-results').value = src.results || '';
+  const tplWrap = document.getElementById('camp-template-wrap');
+  tplWrap.style.display = c ? 'none' : '';
+  const tplSel = document.getElementById('camp-template');
+  tplSel.innerHTML = '<option value="">Bez šablony</option>' + campaignTemplates.map(t => `<option value="${escAttr(t.id)}">${esc(t.title)} (${(t.items || []).length} úkolů)</option>`).join('');
+  tplSel.value = '';
+  svcSel.onchange = () => { if (!c && !tplSel.value) { const m = campaignTemplates.find(t => t.service === svcSel.value); if (m) tplSel.value = m.id; } };
+  document.getElementById('camp-save-btn').textContent = c ? 'Uložit změny' : 'Založit kampaň';
+  document.getElementById('campaign-modal').classList.add('open');
+  setTimeout(() => document.getElementById('camp-title').focus(), 60);
+}
+function closeCampaignModal() { document.getElementById('campaign-modal').classList.remove('open'); }
+
+async function saveCampaign() {
+  if (!mkCanEdit()) return;
+  const id = document.getElementById('camp-edit-id').value;
+  const title = document.getElementById('camp-title').value.trim();
+  const startDate = document.getElementById('camp-start').value;
+  const endDate = document.getElementById('camp-end').value;
+  if (!title) { showToast('Vyplňte název kampaně', 'error'); return; }
+  if (!startDate || !endDate) { showToast('Vyplňte začátek i konec kampaně', 'error'); return; }
+  if (endDate < startDate) { showToast('Konec kampaně je před začátkem', 'error'); return; }
+  const budgetRaw = document.getElementById('camp-budget').value;
+  const data = {
+    id: id || '', title, service: document.getElementById('camp-service').value, status: document.getElementById('camp-status').value,
+    startDate, endDate, ownerId: document.getElementById('camp-owner').value, goal: document.getElementById('camp-goal').value.trim(),
+    channels: MK_CHANNELS.filter(ch => mkCampChannels.has(ch)).concat([...mkCampChannels].filter(ch => MK_CHANNELS.indexOf(ch) < 0)),
+    desc: document.getElementById('camp-desc').value.trim()
+  };
+  if (id) data.results = document.getElementById('camp-results').value.trim();
+  if (mkIsManager()) data.budget = budgetRaw === '' ? '' : Math.max(0, Number(budgetRaw) || 0);
+  const tplId = id ? '' : document.getElementById('camp-template').value;
+  if (mkNotReady()) return;
+  let saved;
+  if (DEMO_MODE()) {
+    if (id) { saved = campaigns.find(x => x.id === id); Object.assign(saved, data, { updatedAt: new Date().toISOString() }); }
+    else { saved = Object.assign({ attachments: [], results: '', budget: '' }, data, { id: 'camp_' + Date.now(), createdBy: currentUser?.id || '', createdByName: currentUser?.name || '', createdAt: new Date().toISOString() }); campaigns.push(saved); }
+  } else {
+    showLoading(id ? 'Ukládám kampaň…' : 'Zakládám kampaň…');
+    try {
+      const res = await apiCall('saveCampaign', Object.assign({}, data, { createdBy: currentUser?.id || '', createdByName: currentUser?.name || '' }));
+      const out = res.campaign || Object.assign({}, data, { id: res.id });
+      if (id) { saved = campaigns.find(x => x.id === id); Object.assign(saved, out); }
+      else { saved = out; campaigns.push(saved); }
+    } catch (e) { hideLoading(); showToast('Chyba: ' + e.message, 'error'); return; }
+    hideLoading();
+  }
+  closeCampaignModal();
+  const y = mkParse(saved.startDate);
+  if (!id && y && mkView === 'year') mkYear = y.getFullYear();
+  mkRefreshViews();
+  showToast(id ? 'Kampaň uložena' : 'Kampaň založena', 'success');
+  if (!id) {
+    openCampaignDetail(saved.id);
+    if (tplId) openMkGenerator(saved.id, tplId);
+  }
+}
+
+async function deleteCampaign(cid) {
+  const c = campaigns.find(x => x.id === cid);
+  if (!c || !mkCanEdit()) return;
+  const n = mkCampTasks(cid).length;
+  if (!confirm(`Opravdu smazat kampaň „${c.title}“?` + (n ? `\n\nSmaže se i ${n} ${plural(n, 'úkol', 'úkoly', 'úkolů')} této kampaně včetně komentářů.` : '') + '\nNahrané dokumenty zůstanou na Disku.')) return;
+  if (mkNotReady()) return;
+  if (!DEMO_MODE()) {
+    showLoading('Mažu kampaň…');
+    try { await apiCall('deleteCampaign', { id: cid }); }
+    catch (e) { hideLoading(); showToast('Chyba při mazání: ' + e.message, 'error'); return; }
+    hideLoading();
+  }
+  const taskIds = new Set(mkCampTasks(cid).map(t => t.id));
+  tasks = tasks.filter(t => t.campaignId !== cid);
+  comments = comments.filter(cm => !(cm.entityType === 'campaign' && cm.taskId === cid) && !((cm.entityType === 'task' || !cm.entityType) && taskIds.has(cm.taskId)));
+  campaigns = campaigns.filter(x => x.id !== cid);
+  closeCampaignDetail();
+  mkRefreshViews();
+  showToast('Kampaň smazána');
+}
+
+// ============================================================
+// ÚKOLY ZE ŠABLONY (náhled před vytvořením)
+// ============================================================
+function openMkGenerator(cid, tplId) {
+  const c = campaigns.find(x => x.id === cid);
+  if (!c || !mkCanEdit()) return;
+  if (!campaignTemplates.length) { showToast('Zatím nejsou žádné šablony. Založte je v záložce Šablony.', 'error'); return; }
+  const tpl = campaignTemplates.find(t => t.id === tplId) || campaignTemplates.find(t => t.service === c.service) || campaignTemplates[0];
+  mkGenState = { campaignId: cid, templateId: tpl.id, rows: mkGenRows(c, tpl) };
+  renderMkGenerator();
+  document.getElementById('mk-gen-modal').classList.add('open');
+}
+function mkGenRows(c, tpl) {
+  const s = mkParse(c.startDate), e = mkParse(c.endDate);
+  const empOk = id => id && employees.some(x => x.id === id);
+  return (tpl.items || []).map(it => {
+    const base = it.anchor === 'end' ? e : s;
+    const d = mkAddDays(base, parseInt(it.offset) || 0);
+    return { on: true, title: it.title, desc: it.desc || '', date: mkYmd(d), assignee: empOk(it.assigneeId) ? it.assigneeId : (empOk(c.ownerId) ? c.ownerId : ''), priority: it.priority || 'medium' };
+  }).sort((a, b) => a.date.localeCompare(b.date));
+}
+function mkGenChangeTemplate(tplId) {
+  const c = campaigns.find(x => x.id === mkGenState.campaignId);
+  const tpl = campaignTemplates.find(t => t.id === tplId);
+  if (!c || !tpl) return;
+  mkGenState.templateId = tplId;
+  mkGenState.rows = mkGenRows(c, tpl);
+  renderMkGenerator();
+}
+function renderMkGenerator() {
+  const st = mkGenState;
+  const c = campaigns.find(x => x.id === st.campaignId);
+  const today = mkTodayYmd();
+  const empOpts = sel => '<option value="">Vyberte…</option>' + employees.map(e => `<option value="${escAttr(e.id)}" ${e.id === sel ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+  const rows = st.rows.map((r, i) => `<div class="mk-gen-row${r.on ? '' : ' off'}">
+      <input type="checkbox" ${r.on ? 'checked' : ''} onchange="mkGenSet(${i},'on',this.checked)" aria-label="Vytvořit úkol">
+      <input type="text" value="${escAttr(r.title)}" class="${r.on && !r.title.trim() ? 'invalid' : ''}" onchange="mkGenSet(${i},'title',this.value)" maxlength="160">
+      <input type="date" value="${escAttr(r.date)}" class="${r.on && !r.date ? 'invalid' : (r.on && r.date < today ? 'past' : '')}" onchange="mkGenSet(${i},'date',this.value)" title="${r.date && r.date < today ? 'Termín je v minulosti' : ''}">
+      <select class="${r.on && !r.assignee ? 'invalid' : ''}" onchange="mkGenSet(${i},'assignee',this.value)">${empOpts(r.assignee)}</select>
+      <select onchange="mkGenSet(${i},'priority',this.value)"><option value="low" ${r.priority === 'low' ? 'selected' : ''}>Nízká</option><option value="medium" ${r.priority === 'medium' ? 'selected' : ''}>Střední</option><option value="high" ${r.priority === 'high' ? 'selected' : ''}>Vysoká</option></select>
+    </div>`).join('');
+  const nOn = st.rows.filter(r => r.on).length;
+  const past = st.rows.filter(r => r.on && r.date && r.date < today).length;
+  document.getElementById('mk-gen-content').innerHTML = `
+    <h2>Úkoly ze šablony</h2>
+    <p>Kampaň <strong>${esc(c.title)}</strong> · ${mkFmtRange(c.startDate, c.endDate)}. Termíny se počítají od začátku a konce kampaně, vše jde před vytvořením upravit.</p>
+    <div class="form-group"><label>Šablona</label><select id="mk-gen-tpl" onchange="mkGenChangeTemplate(this.value)">${campaignTemplates.map(t => `<option value="${escAttr(t.id)}" ${t.id === st.templateId ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></div>
+    <div class="mk-gen-row mk-gen-head"><span></span><span>Úkol</span><span>Termín</span><span>Řešitel</span><span>Priorita</span></div>
+    ${rows || '<div class="mk-empty">Šablona nemá žádné úkoly.</div>'}
+    ${past ? `<div class="modal-hint" style="margin-top:14px">${past} ${plural(past, 'úkol má', 'úkoly mají', 'úkolů má')} termín v minulosti (žlutě). Posuňte termín, nebo úkol odškrtněte.</div>` : ''}
+    ${!employees.length ? '<div class="modal-hint" style="margin-top:14px">V portálu nejsou žádní zaměstnanci, úkoly nejde přiřadit. Přidejte je ve Správě.</div>' : ''}
+    <div class="modal-actions">
+      <button class="btn-sm secondary" onclick="closeMkGenerator()">Zrušit</button>
+      <button class="btn-sm primary" onclick="createMkGenTasks()" ${nOn ? '' : 'disabled'}>Vytvořit ${nOn} ${plural(nOn, 'úkol', 'úkoly', 'úkolů')}</button>
+    </div>`;
+}
+function mkGenSet(i, key, val) {
+  if (!mkGenState || !mkGenState.rows[i]) return;
+  mkGenState.rows[i][key] = val;
+  if (key === 'date') mkGenState.rows.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+  renderMkGenerator();
+}
+function closeMkGenerator() { document.getElementById('mk-gen-modal').classList.remove('open'); mkGenState = null; }
+async function createMkGenTasks() {
+  const st = mkGenState;
+  if (!st) return;
+  const rows = st.rows.filter(r => r.on);
+  if (!rows.length) { showToast('Vyberte aspoň jeden úkol', 'error'); return; }
+  if (rows.some(r => !r.title.trim())) { showToast('Některý úkol nemá název', 'error'); return; }
+  if (rows.some(r => !r.date)) { showToast('Některý úkol nemá termín', 'error'); return; }
+  if (rows.some(r => !r.assignee)) { showToast('Každý úkol musí mít řešitele', 'error'); return; }
+  const payload = rows.map(r => ({ title: r.title.trim(), desc: r.desc || '', deadline: mkDeadlineIso(r.date), assignees: [r.assignee], priority: r.priority }));
+  if (mkNotReady()) return;
+  let created;
+  if (DEMO_MODE()) {
+    created = payload.map((p, i) => Object.assign({ id: 'task_' + Date.now() + '_' + i, segment: 'Marketing', status: 'todo', dependsOn: [], createdBy: currentUser?.id || '', createdByName: currentUser?.name || '', createdAt: new Date().toISOString(), completedAt: '', attachments: [], campaignId: st.campaignId }, p));
+  } else {
+    showLoading('Vytvářím úkoly…');
+    try {
+      const res = await apiCall('addCampaignTasks', { campaignId: st.campaignId, tasks: payload, createdBy: currentUser?.id || '', createdByName: currentUser?.name || '' });
+      created = res.tasks || [];
+    } catch (e) { hideLoading(); showToast('Chyba: ' + e.message, 'error'); return; }
+    hideLoading();
+  }
+  tasks = tasks.concat(created);
+  const cid = st.campaignId;
+  closeMkGenerator();
+  mkRefreshViews();
+  if (!mkModalOpen('campaign-detail-modal')) openCampaignDetail(cid);
+  showToast(`Vytvořeno ${created.length} ${plural(created.length, 'úkol', 'úkoly', 'úkolů')}`, 'success');
+}
+
+// ============================================================
+// EDITOR ŠABLON
+// ============================================================
+function openMkTemplateEditor(tplId) {
+  if (!mkCanEdit()) return;
+  const t = tplId ? campaignTemplates.find(x => x.id === tplId) : null;
+  mkTplState = t ? JSON.parse(JSON.stringify(t)) : { id: '', title: '', service: '', durationDays: 14, items: [
+    { title: 'Brief kampaně', anchor: 'start', offset: -21, priority: 'high', assigneeId: '', desc: '' },
+    { title: 'Spuštění kampaně', anchor: 'start', offset: 0, priority: 'high', assigneeId: '', desc: '' },
+    { title: 'Vyhodnocení', anchor: 'end', offset: 3, priority: 'medium', assigneeId: '', desc: '' }
+  ] };
+  renderMkTemplateEditor();
+  document.getElementById('mk-tpl-modal').classList.add('open');
+}
+function renderMkTemplateEditor() {
+  const st = mkTplState;
+  const svcOpts = '<option value="">Jakákoli služba</option>' + MK_SERVICES.map(s => `<option value="${escAttr(s.key)}" ${st.service === s.key ? 'selected' : ''}>${esc(s.key)}</option>`).join('');
+  const empOpts = sel => '<option value="">Odpovědná osoba kampaně</option>' + employees.map(e => `<option value="${escAttr(e.id)}" ${e.id === sel ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+  const rows = st.items.map((it, i) => `<div class="mk-tpl-row">
+      <input type="text" value="${escAttr(it.title)}" placeholder="Název úkolu" onchange="mkTplSet(${i},'title',this.value)" maxlength="160" class="${!String(it.title || '').trim() ? 'invalid' : ''}">
+      <select onchange="mkTplSet(${i},'anchor',this.value)"><option value="start" ${it.anchor !== 'end' ? 'selected' : ''}>od začátku</option><option value="end" ${it.anchor === 'end' ? 'selected' : ''}>od konce</option></select>
+      <input type="number" value="${parseInt(it.offset) || 0}" step="1" min="-365" max="365" onchange="mkTplSet(${i},'offset',this.value)" title="Počet dní. Záporné číslo = před, kladné = po.">
+      <select onchange="mkTplSet(${i},'priority',this.value)"><option value="low" ${it.priority === 'low' ? 'selected' : ''}>Nízká</option><option value="medium" ${!it.priority || it.priority === 'medium' ? 'selected' : ''}>Střední</option><option value="high" ${it.priority === 'high' ? 'selected' : ''}>Vysoká</option></select>
+      <select onchange="mkTplSet(${i},'assigneeId',this.value)">${empOpts(it.assigneeId)}</select>
+      <button class="mk-x" onclick="mkTplRemove(${i})" title="Odebrat úkol" aria-label="Odebrat úkol">✕</button>
+    </div>`).join('');
+  document.getElementById('mk-tpl-content').innerHTML = `
+    <h2>${st.id ? 'Upravit šablonu' : 'Nová šablona'}</h2>
+    <p>Úkoly s termínem vůči začátku nebo konci kampaně. Například −14 od začátku znamená 14 dní před startem, +3 od konce tři dny po skončení.</p>
+    <div class="form-row">
+      <div class="form-group" style="margin:0"><label>Název šablony *</label><input type="text" id="mk-tpl-title" value="${escAttr(st.title)}" oninput="mkTplState.title=this.value" maxlength="120" placeholder="Vánoční vouchery"></div>
+      <div class="form-group" style="margin:0"><label>Služba</label><select id="mk-tpl-service" onchange="mkTplState.service=this.value">${svcOpts}</select></div>
+    </div>
+    <div class="mk-section-title" style="margin-top:22px">Úkoly (${st.items.length})</div>
+    <div class="mk-tpl-row mk-gen-head"><span>Úkol</span><span>Kotva</span><span>Dní</span><span>Priorita</span><span>Výchozí řešitel</span><span></span></div>
+    ${rows || '<div class="mk-empty">Šablona zatím nemá úkoly.</div>'}
+    <button class="btn-sm secondary" style="margin-top:12px" onclick="mkTplAdd()">+ Přidat úkol</button>
+    <div class="modal-actions">
+      <button class="btn-sm secondary" onclick="closeMkTemplateEditor()">Zrušit</button>
+      <button class="btn-sm primary" onclick="saveMkTemplate()">Uložit šablonu</button>
+    </div>`;
+}
+function mkTplSet(i, key, val) {
+  if (!mkTplState || !mkTplState.items[i]) return;
+  if (key === 'offset') val = Math.max(-365, Math.min(365, parseInt(val) || 0));
+  mkTplState.items[i][key] = val;
+  if (key === 'offset' || key === 'anchor') { mkTplState.items.sort((a, b) => mkTplSortKey(a) - mkTplSortKey(b)); renderMkTemplateEditor(); }
+  else if (key === 'title') { renderMkTemplateEditor(); }
+}
+function mkTplAdd() {
+  const last = mkTplState.items[mkTplState.items.length - 1];
+  mkTplState.items.push({ title: '', anchor: last ? last.anchor : 'start', offset: last ? (parseInt(last.offset) || 0) + 1 : 0, priority: 'medium', assigneeId: '', desc: '' });
+  renderMkTemplateEditor();
+  const inputs = document.querySelectorAll('#mk-tpl-content .mk-tpl-row input[type=text]');
+  if (inputs.length) inputs[inputs.length - 1].focus();
+}
+function mkTplRemove(i) { mkTplState.items.splice(i, 1); renderMkTemplateEditor(); }
+function closeMkTemplateEditor() { document.getElementById('mk-tpl-modal').classList.remove('open'); mkTplState = null; }
+async function saveMkTemplate() {
+  const st = mkTplState;
+  if (!st) return;
+  const titleEl = document.getElementById('mk-tpl-title');
+  if (titleEl) st.title = titleEl.value;
+  if (!String(st.title || '').trim()) { showToast('Vyplňte název šablony', 'error'); return; }
+  const items = st.items.filter(it => String(it.title || '').trim());
+  if (!items.length) { showToast('Šablona musí mít aspoň jeden úkol s názvem', 'error'); return; }
+  if (items.length !== st.items.length && !confirm('Úkoly bez názvu se neuloží. Pokračovat?')) return;
+  const data = { id: st.id || '', title: st.title.trim(), service: st.service || '', durationDays: st.durationDays || 14,
+    items: items.map(it => ({ title: String(it.title).trim(), desc: it.desc || '', anchor: it.anchor === 'end' ? 'end' : 'start', offset: parseInt(it.offset) || 0, priority: it.priority || 'medium', assigneeId: it.assigneeId || '' })) };
+  if (mkNotReady()) return;
+  let saved;
+  if (DEMO_MODE()) {
+    saved = Object.assign({}, data, { id: data.id || 'ctpl_' + Date.now(), createdAt: new Date().toISOString() });
+  } else {
+    showLoading('Ukládám šablonu…');
+    try { const res = await apiCall('saveCampaignTemplate', data); saved = res.template; }
+    catch (e) { hideLoading(); showToast('Chyba: ' + e.message, 'error'); return; }
+    hideLoading();
+  }
+  const idx = campaignTemplates.findIndex(t => t.id === saved.id);
+  if (idx >= 0) campaignTemplates[idx] = saved; else campaignTemplates.push(saved);
+  closeMkTemplateEditor();
+  mkRefreshViews();
+  showToast('Šablona uložena', 'success');
+}
+async function deleteMkTemplate(tplId) {
+  const t = campaignTemplates.find(x => x.id === tplId);
+  if (!t || !confirm(`Smazat šablonu „${t.title}“? Už vytvořené úkoly zůstanou.`)) return;
+  if (mkNotReady()) return;
+  if (!DEMO_MODE()) {
+    showLoading('Mažu šablonu…');
+    try { await apiCall('deleteCampaignTemplate', { id: tplId }); }
+    catch (e) { hideLoading(); showToast('Chyba: ' + e.message, 'error'); return; }
+    hideLoading();
+  }
+  campaignTemplates = campaignTemplates.filter(x => x.id !== tplId);
+  mkRefreshViews();
+  showToast('Šablona smazána');
+}
+
+// Escape zavře nejvyšší marketingový modal
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Escape') return;
+  if (mkModalOpen('task-detail-modal') || mkModalOpen('task-modal')) return;
+  if (mkModalOpen('mk-gen-modal')) closeMkGenerator();
+  else if (mkModalOpen('mk-tpl-modal')) closeMkTemplateEditor();
+  else if (mkModalOpen('campaign-modal')) closeCampaignModal();
+  else if (mkModalOpen('campaign-detail-modal')) closeCampaignDetail();
+});
+
+
 function loadDemoData() {
   employees = [
     { id:'e1', name:'Jana Nováková', role:'Recepční', dept:'Hotel', pin:'111', email:'jana@vistaresort.cz' },
@@ -4930,7 +6086,43 @@ function loadDemoData() {
     { id:'rq1', category:'Problém', text:'V šatně č. 3 nefunguje osvětlení. Zákazníci si stěžují.', status:'open', createdBy:'e2', createdByName:'Petr Svoboda', createdAt:new Date(Date.now()-86400000).toISOString(), response:'' },
     { id:'rq2', category:'Žádost', text:'Potřebujeme nové ručníky do wellness — ty současné jsou opotřebované.', status:'inprogress', createdBy:'e2', createdByName:'Petr Svoboda', createdAt:new Date(Date.now()-86400000*3).toISOString(), response:'Objednávka vyřízena, dodání do 5 dní.' },
     { id:'rq3', category:'Návrh', text:'Na recepci by pomohl druhý monitor pro snadnější odbavení hostů.', status:'resolved', createdBy:'e1', createdByName:'Jana Nováková', createdAt:new Date(Date.now()-86400000*7).toISOString(), response:'Schváleno, monitor objednán.' }
+  ];  // marketingový kalendář (demo)
+  employees.push({ id:'e5', name:'Marie Králová', role:'Marketing', dept:'Marketing', pin:'555', email:'marie@vistaresort.cz' });
+  const dY = new Date().getFullYear();
+  const dIso = (off) => { const d = new Date(); d.setDate(d.getDate() + off); d.setHours(23,59,59,0); return d.toISOString(); };
+  const dYmd = (off) => { const d = new Date(); d.setDate(d.getDate() + off); return mkYmd(d); };
+  campaigns = [
+    { id:'camp1', title:'Valentýn ve wellness', service:'Wellness & spa', startDate:(dY+1)+'-01-26', endDate:(dY+1)+'-02-14', status:'planned', ownerId:'e5', goal:'60 prodaných wellness voucherů', channels:['Meta (FB, IG)','E-mail'], budget:40000, desc:'Párové wellness s večeří v Euphemii.', results:'', attachments:[], createdBy:'__admin__', createdByName:'Administrátor', createdAt:new Date().toISOString() },
+    { id:'camp2', title:'Vánoční vouchery', service:'Vouchery', startDate:dYmd(-20), endDate:dYmd(16), status:'running', ownerId:'e5', goal:'300 voucherů', channels:['Meta (FB, IG)','Google Ads','E-mail','Recepce a on-site'], budget:120000, desc:'Hlavní prodejní kampaň roku.', results:'', attachments:[{ name:'brief-vouchery.pdf', url:'#', uploadedAt:new Date().toISOString(), uploadedByName:'Marie Králová' }], createdBy:'__admin__', createdByName:'Administrátor', createdAt:new Date().toISOString() },
+    { id:'camp3', title:'Firemní Vánoce', service:'Eventy & firmy', startDate:dY+'-09-15', endDate:dY+'-11-15', status:'done', ownerId:'e1', goal:'12 firemních večírků', channels:['E-mail','Partneři'], budget:'', desc:'', results:'Prodáno 9 večírků.', attachments:[], createdBy:'__admin__', createdByName:'Administrátor', createdAt:new Date().toISOString() },
+    { id:'camp4', title:'Svatební sezóna', service:'Svatby', startDate:(dY+1)+'-01-05', endDate:(dY+1)+'-03-31', status:'preparing', ownerId:'e5', goal:'25 poptávek', channels:['Meta (FB, IG)','Web'], budget:60000, desc:'', results:'', attachments:[], createdBy:'__admin__', createdByName:'Administrátor', createdAt:new Date().toISOString() },
+    { id:'camp5', title:'Jarní pobyty', service:'Hotel', startDate:dY+'-03-01', endDate:dY+'-04-20', status:'done', ownerId:'e1', goal:'', channels:['Meta (FB, IG)'], budget:'', desc:'', results:'', attachments:[], createdBy:'__admin__', createdByName:'Administrátor', createdAt:new Date().toISOString() },
+    { id:'camp6', title:'Nábor do akademie', service:'Tenis & akademie', startDate:dYmd(-5), endDate:dYmd(40), status:'running', ownerId:'e4', goal:'15 dětí', channels:['Partneři'], budget:'', desc:'', results:'', attachments:[], createdBy:'__admin__', createdByName:'Administrátor', createdAt:new Date().toISOString() }
   ];
+  const mt = (id, title, cid, off, who, status) => ({ id, title, desc:'', segment:'Marketing', priority: off < 0 && status !== 'done' ? 'high' : 'medium', status, assignees:[who], dependsOn:[], deadline:dIso(off), createdBy:'__admin__', createdByName:'Administrátor', createdAt:new Date().toISOString(), completedAt: status === 'done' ? new Date().toISOString() : '', attachments:[], campaignId:cid });
+  tasks.push(
+    mt('mt1','Spuštění reklam na vouchery','camp2',-14,'e5','done'),
+    mt('mt2','E-mail stávajícím klientům','camp2',-3,'e5','todo'),
+    mt('mt3','Kontrola prodejů a úprava reklam','camp2',0,'e5','inprogress'),
+    mt('mt4','Informovat recepci o posledním termínu doručení','camp2',2,'e1','todo'),
+    mt('mt5','Vyhodnocení prodaných voucherů','camp2',19,'e5','todo'),
+    mt('mt6','Oslovit tenisové kluby','camp6',1,'e4','todo'),
+    Object.assign(mt('mt7','Fotky prosincového menu na sítě','',3,'e5','todo'), { campaignId:'' })
+  );
+  comments.push({ id:'c3', taskId:'camp2', authorId:'e5', authorName:'Marie Králová', text:'Reklamy jedou, CPC zatím pod plánem.', createdAt:new Date().toISOString(), entityType:'campaign' });
+  campaignTemplates = [
+    { id:'ctpl1', title:'Sezónní kampaň', service:'', durationDays:28, items:[
+      { title:'Brief kampaně', anchor:'start', offset:-28, priority:'high', assigneeId:'', desc:'' },
+      { title:'Texty a kreativy', anchor:'start', offset:-21, priority:'medium', assigneeId:'', desc:'' },
+      { title:'Schválení kreativ', anchor:'start', offset:-14, priority:'high', assigneeId:'', desc:'' },
+      { title:'Spuštění kampaně', anchor:'start', offset:0, priority:'high', assigneeId:'', desc:'' },
+      { title:'Vyhodnocení', anchor:'end', offset:3, priority:'high', assigneeId:'', desc:'' } ] },
+    { id:'ctpl2', title:'Vouchery ke svátku', service:'Vouchery', durationDays:21, items:[
+      { title:'Kontrola voucherů v e-shopu', anchor:'start', offset:-28, priority:'high', assigneeId:'', desc:'' },
+      { title:'Spuštění reklam', anchor:'start', offset:0, priority:'high', assigneeId:'', desc:'' },
+      { title:'Informovat recepci', anchor:'start', offset:-3, priority:'medium', assigneeId:'e1', desc:'' } ] }
+  ];
+  mkBackendReady = true;
 }
 </script>
 <!-- Chart.js a SheetJS se načítají na konci, ať neblokují přihlásení -->

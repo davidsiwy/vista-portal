@@ -120,3 +120,18 @@ Dej vědět, udělám:
 - Export potvrzení do PDF
 - Přidat povinné dokumenty (musí potvrdit do X dnů)
 - Vlastní doménu (portal.vistaresort.cz)
+
+---
+
+## Marketingový kalendář (prosinec 2026)
+
+Záložka **Marketing**: roční plán kampaní po službách, týdenní úkoly, šablony úkolů.
+Úkoly kampaní jsou běžné úkoly portálu (komentáře, přílohy, notifikace, urgence).
+
+Nasazení backendu (jednou):
+1. Apps Script: celý obsah `Code.gs` nahradit novou verzí, uložit.
+2. Nasadit > Spravovat nasazení > tužka u stávajícího nasazení > Verze: **Nová verze** > Nasadit (URL zůstane stejná).
+3. Spustit funkci `setupMarketingTrigger` (pondělní souhrn pro vedení v 7:00).
+
+Listy `Marketing kampaně` a `Marketing šablony` a sloupec `campaignId` v Úkolech se založí samy při prvním načtení.
+Upravovat kalendář smí vedení, vedoucí segmentů a zaměstnanci se segmentem Marketing. Rozpočet vidí jen vedení.

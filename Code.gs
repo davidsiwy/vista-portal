@@ -31,8 +31,12 @@ const SHEETS = {
   REPORTS: 'Reporty',
   NOTIFICATIONS: 'Notifikace',
   TEMPLATES: 'Šablony',
-  REQUESTS: 'Požadavky'
+  REQUESTS: 'Požadavky',
+  CAMPAIGNS: 'Marketing kampaně',
+  CAMP_TEMPLATES: 'Marketing šablony'
 };
+const CAMPAIGN_HEADERS = ['id','title','service','startDate','endDate','status','ownerId','goal','channels','budget','desc','results','attachments','createdBy','createdByName','createdAt','updatedAt'];
+const CAMP_TEMPLATE_HEADERS = ['id','title','service','durationDays','items','createdAt'];
 
 // ============================================================
 // AUTENTIZACE
@@ -184,6 +188,7 @@ function doPost(e) {
         return jsonResponse({ error: 'Neautorizováno. Přihlaste se prosím znovu.', code: 401 });
       }
       _authRole = auth.role || '';
+      _authUid = auth.uid || '';
     }
 
     let result;
@@ -238,6 +243,13 @@ function doPost(e) {
       case 'addWorklog':      result = addWorklog(data); break;
       case 'updateWorklog':   result = updateWorklog(data); break;
       case 'deleteWorklog':   result = deleteWorklog(data.id); break;
+      // marketing kalendář
+      case 'saveCampaign':           result = saveCampaign(data); break;
+      case 'deleteCampaign':         result = deleteCampaign(data.id); break;
+      case 'addCampaignAttachment':  result = addCampaignAttachment(data); break;
+      case 'addCampaignTasks':       result = addCampaignTasks(data); break;
+      case 'saveCampaignTemplate':   result = saveCampaignTemplate(data); break;
+      case 'deleteCampaignTemplate': result = deleteCampaignTemplate(data.id); break;
       // all
       case 'getAll':          result = getAll(); break;
       default: result = { error: 'Unknown action: ' + action };
@@ -265,7 +277,7 @@ function initSheets() {
   ensureSheet(ss, SHEETS.EMPLOYEES, ['id','name','role','dept','accessLevel','pin','email','createdAt']);
   ensureSheet(ss, SHEETS.DOCUMENTS, ['id','title','category','desc','url','fileId','fileName','uploadedAt','deadline','audienceType','audienceList','version','requiresSignature','readOnly','remindedAt']);
   ensureSheet(ss, SHEETS.CONFIRMATIONS, ['docId','docTitle','employeeId','employeeName','confirmedAt','signedUrl','signedFileId','signedFileName']);
-  ensureSheet(ss, SHEETS.TASKS, ['id','title','desc','segment','priority','status','assignees','dependsOn','deadline','createdBy','createdByName','createdAt','completedAt','attachments','remindedAt']);
+  ensureSheet(ss, SHEETS.TASKS, ['id','title','desc','segment','priority','status','assignees','dependsOn','deadline','createdBy','createdByName','createdAt','completedAt','attachments','remindedAt','statusChangedAt','campaignId']);
   ensureSheet(ss, SHEETS.COMMENTS, ['id','taskId','authorId','authorName','text','createdAt','entityType']);
   ensureSheet(ss, SHEETS.INVOICES, ['id','title','supplier','amount','currency','url','fileId','fileName','dueDate','uploadedBy','uploadedByName','uploadedAt','status','decidedBy','decidedByName','decidedAt']);
   ensureSheet(ss, SHEETS.WORKLOG, ['id','employeeId','employeeName','segment','date','text','createdAt']);
@@ -274,6 +286,7 @@ function initSheets() {
   ensureSheet(ss, SHEETS.NOTIFICATIONS, ['id','recipientId','type','icon','message','link','createdAt','readBy']);
   ensureSheet(ss, SHEETS.TEMPLATES, ['id','title','desc','segment','priority','assignees','freq','days','monthDay','deadlineOffset','active','createdAt','lastRun']);
   ensureSheet(ss, SHEETS.REQUESTS, ['id','category','text','status','createdBy','createdByName','createdAt','response']);
+  ensureMarketingSheets();
   return { success: true };
 }
 
@@ -520,7 +533,7 @@ function getTasks() {
     id: r.id, title: r.title, desc: r.desc, segment: r.segment, priority: r.priority||'medium',
     status: r.status||'todo', assignees: parseList(r.assignees), dependsOn: parseList(r.dependsOn),
     deadline: r.deadline||'', createdBy: r.createdBy, createdByName: r.createdByName, createdAt: r.createdAt,
-    completedAt: r.completedAt||'', attachments: parseAttachments(r.attachments)
+    completedAt: r.completedAt||'', attachments: parseAttachments(r.attachments), campaignId: r.campaignId||''
   })).filter(t => t.id);
   const comments = getComments().comments;
   return { tasks, comments };
@@ -532,7 +545,8 @@ function addTask(data) {
     id, title: data.title, desc: data.desc||'', segment: data.segment||'', priority: data.priority||'medium',
     status: data.status||'todo', assignees: JSON.stringify(data.assignees||[]), dependsOn: JSON.stringify(data.dependsOn||[]),
     deadline: data.deadline||'', createdBy: data.createdBy||'', createdByName: data.createdByName||'',
-    createdAt: new Date().toISOString(), completedAt: '', attachments: JSON.stringify(data.attachments||[]), remindedAt: ''
+    createdAt: new Date().toISOString(), completedAt: '', attachments: JSON.stringify(data.attachments||[]), remindedAt: '',
+    campaignId: data.campaignId || ''
   });
   notifyTaskAssigned(id, data.title, data.desc||'', data.priority||'medium', data.deadline||'', data.assignees||[], data.createdByName||'');
   // push notif na každého řešitele
@@ -543,7 +557,7 @@ function addTask(data) {
 }
 function updateTask(data) {
   const obj = {};
-  ['title','desc','segment','priority','status','deadline'].forEach(k => { if (data[k] !== undefined) obj[k] = data[k]; });
+  ['title','desc','segment','priority','status','deadline','campaignId'].forEach(k => { if (data[k] !== undefined) obj[k] = data[k]; });
   if (data.assignees !== undefined) obj.assignees = JSON.stringify(data.assignees);
   if (data.dependsOn !== undefined) obj.dependsOn = JSON.stringify(data.dependsOn);
   updateRowByHeaders(SHEETS.TASKS, 'id', data.id, obj);
@@ -582,6 +596,8 @@ function addComment(data) {
   } else if (entityType === 'invoice') {
     const inv = readSheet(SHEETS.INVOICES).items.find(i => i.id === data.taskId);
     if (inv) notifyInvoiceComment(inv, data.authorName||'', data.text||'');
+  } else if (entityType === 'campaign') {
+    notifyCampaignComment(data.taskId, data.authorId||'', data.authorName||'', data.text||'');
   }
   return { success: true, id };
 }
@@ -719,6 +735,7 @@ function deleteReport(id) { deleteRowByCol(SHEETS.REPORTS, 'id', id); return { s
 function getAll() {
   // Batch read — otevře spreadsheet JEDNOU a načte všechny listy najednou
   // Namísto 9 samostatných I/O volání = ~4–8× rychlejší getAll
+  ensureMarketingSheets();
   const cache = batchReadAll();
 
   // employees
@@ -752,7 +769,7 @@ function getAll() {
       status:r.status||'todo', assignees:tryParseJSON(r.assignees,[]), dependsOn:tryParseJSON(r.dependsOn,[]),
       deadline:r.deadline||'', createdBy:r.createdBy||'', createdByName:r.createdByName||'',
       createdAt:r.createdAt||'', completedAt:r.completedAt||'', statusChangedAt:r.statusChangedAt||'',
-      attachments:tryParseJSON(r.attachments,[]), remindedAt:r.remindedAt||'' };
+      attachments:tryParseJSON(r.attachments,[]), remindedAt:r.remindedAt||'', campaignId:r.campaignId||'' };
   }).filter(function(r){ return r.id; });
 
   const cmtItems = readSheetFromCache(cache, SHEETS.COMMENTS).items;
@@ -795,13 +812,16 @@ function getAll() {
       active: isTruthy(r.active), createdAt:r.createdAt||'', lastRun:r.lastRun||'' };
   }).filter(function(r){ return r.id; });
 
-  return { employees, documents, confirmations, tasks, comments, invoices, worklog, reports, taskTemplates, requests: getRequests().requests };
+  const mk = marketingFromCache(cache);
+  return { employees, documents, confirmations, tasks, comments, invoices, worklog, reports, taskTemplates, requests: getRequests().requests,
+    campaigns: mk.campaigns, campaignTemplates: mk.campaignTemplates };
 }
 
 // getEssential — rychlý subset pro první zobrazení Přehledu
 // Vrátí jen faktury, úkoly a zaměstnance (bez dokumentů, worklog, reportů atd.)
 // Typicky 2–3× rychlejší než getAll
 function getEssential() {
+  ensureMarketingSheets();
   const cache = batchReadAll();
   const empItems = readSheetFromCache(cache, SHEETS.EMPLOYEES).items;
   const employees = empItems.filter(function(r){ return r.id; }).map(function(r){
@@ -813,7 +833,7 @@ function getEssential() {
       status:r.status||'todo', assignees:tryParseJSON(r.assignees,[]), dependsOn:tryParseJSON(r.dependsOn,[]),
       deadline:r.deadline||'', createdBy:r.createdBy||'', createdByName:r.createdByName||'',
       createdAt:r.createdAt||'', completedAt:r.completedAt||'', statusChangedAt:r.statusChangedAt||'',
-      attachments:tryParseJSON(r.attachments,[]), remindedAt:r.remindedAt||'' };
+      attachments:tryParseJSON(r.attachments,[]), remindedAt:r.remindedAt||'', campaignId:r.campaignId||'' };
   });
   const invItems = readSheetFromCache(cache, SHEETS.INVOICES).items;
   const invoices = invItems.filter(function(r){ return r.id; }).map(function(r){
@@ -828,8 +848,10 @@ function getEssential() {
     return { id:r.id, taskId:r.taskId||r.entityId||'', entityType:r.entityType||'task',
       authorId:r.authorId||'', authorName:r.authorName||'', text:r.text||'', createdAt:r.createdAt||'' };
   });
+  const mk = marketingFromCache(cache);
   return { employees, tasks, comments, invoices,
-    documents:[], confirmations:[], worklog:[], reports:[], taskTemplates:[], requests:[] };
+    documents:[], confirmations:[], worklog:[], reports:[], taskTemplates:[], requests:[],
+    campaigns: mk.campaigns, campaignTemplates: mk.campaignTemplates };
 }
 
 function isTruthy(v) { return v===true||v==='true'||v==='ANO'||v===1||v==='1'; }
@@ -1224,6 +1246,7 @@ function sendBiweeklyReport() {
 let _ss = null;
 // Role přihlášeného (z tokenu). PINy zaměstnanců vidí jen vedení.
 let _authRole = '';
+let _authUid = '';
 function _canSeePins() { return !AUTH.enforce || ['owner','gm','admin'].indexOf(_authRole) >= 0; }
 let _sheetCache = {};
 function getSS() {
@@ -1444,3 +1467,363 @@ function updateRequest(data) {
   return { success:true };
 }
 function deleteRequest_fn(id) { deleteRowByCol(SHEETS.REQUESTS, 'id', id); return { success:true }; }
+
+// ============================================================
+// MARKETING KALENDÁŘ — kampaně, šablony kampaní, týdenní souhrn
+// Úkoly kampaní jsou běžné úkoly (list Úkoly) se sloupcem campaignId,
+// takže mají komentáře, přílohy, notifikace i urgence jako ostatní úkoly.
+// ============================================================
+const MK_SCHEMA_VERSION = '1';
+const MK_TZ = 'Europe/Prague';
+
+// Založí listy kampaní a šablon a doplní sloupec campaignId do Úkolů.
+// Běží jednou (pak jen rychlá kontrola přes vlastnost skriptu).
+function ensureMarketingSheets() {
+  const props = PropertiesService.getScriptProperties();
+  const ss = getSS();
+  if (props.getProperty('MK_SCHEMA') === MK_SCHEMA_VERSION && ss.getSheetByName(SHEETS.CAMPAIGNS) && ss.getSheetByName(SHEETS.CAMP_TEMPLATES)) return;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    ensureSheet(ss, SHEETS.CAMPAIGNS, CAMPAIGN_HEADERS);
+    const hadTemplates = !!ss.getSheetByName(SHEETS.CAMP_TEMPLATES);
+    ensureSheet(ss, SHEETS.CAMP_TEMPLATES, CAMP_TEMPLATE_HEADERS);
+    if (!hadTemplates) seedCampaignTemplates();
+    const tasksSheet = ss.getSheetByName(SHEETS.TASKS);
+    if (tasksSheet) ensureSheet(ss, SHEETS.TASKS, ['statusChangedAt', 'campaignId']);
+    props.setProperty('MK_SCHEMA', MK_SCHEMA_VERSION);
+  } finally { lock.releaseLock(); }
+  _sheetCache = {};
+}
+
+function _mkYmd(v) {
+  if (!v) return '';
+  if (v instanceof Date) return Utilities.formatDate(v, getSS().getSpreadsheetTimeZone() || MK_TZ, 'yyyy-MM-dd');
+  const s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? '' : Utilities.formatDate(d, MK_TZ, 'yyyy-MM-dd');
+}
+function _mkIsManager() { return !AUTH.enforce || ['owner','gm','admin'].indexOf(_authRole) >= 0; }
+function _mkCanEdit() {
+  if (_mkIsManager()) return true;
+  if (_authRole === 'segment_manager') return true;
+  const e = empById(_authUid);
+  return !!(e && String(e.dept || '').toLowerCase() === 'marketing');
+}
+function _mkDeny() { return { error: 'Na úpravy marketingového kalendáře nemáte oprávnění.' }; }
+function _h(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function _mkCampaignOut(r, withBudget) {
+  return { id: r.id, title: r.title || '', service: r.service || '', startDate: _mkYmd(r.startDate), endDate: _mkYmd(r.endDate),
+    status: r.status || 'planned', ownerId: r.ownerId || '', goal: r.goal || '', channels: tryParseJSON(r.channels, []),
+    budget: withBudget ? (r.budget === '' || r.budget === null || r.budget === undefined ? '' : Number(r.budget) || 0) : '',
+    desc: r.desc || '', results: r.results || '', attachments: tryParseJSON(r.attachments, []),
+    createdBy: r.createdBy || '', createdByName: r.createdByName || '', createdAt: r.createdAt || '', updatedAt: r.updatedAt || '' };
+}
+function _mkTemplateOut(r) {
+  return { id: r.id, title: r.title || '', service: r.service || '', durationDays: parseInt(r.durationDays) || 14,
+    items: tryParseJSON(r.items, []), createdAt: r.createdAt || '' };
+}
+function marketingFromCache(cache) {
+  const withBudget = _mkIsManager();
+  const campaigns = readSheetFromCache(cache, SHEETS.CAMPAIGNS).items.filter(function(r){ return r.id; })
+    .map(function(r){ return _mkCampaignOut(r, withBudget); });
+  const campaignTemplates = readSheetFromCache(cache, SHEETS.CAMP_TEMPLATES).items.filter(function(r){ return r.id; })
+    .map(_mkTemplateOut);
+  return { campaigns, campaignTemplates };
+}
+
+function saveCampaign(data) {
+  ensureMarketingSheets();
+  if (!_mkCanEdit()) return _mkDeny();
+  const title = String(data.title || '').trim();
+  const start = _mkYmd(data.startDate), end = _mkYmd(data.endDate);
+  if (!title) return { error: 'Chybí název kampaně' };
+  if (!start || !end) return { error: 'Chybí termín kampaně' };
+  if (end < start) return { error: 'Konec kampaně je před začátkem' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const existing = data.id ? readSheet(SHEETS.CAMPAIGNS).items.find(function(r){ return r.id === data.id; }) : null;
+    const row = {
+      title: title, service: data.service || '', startDate: start, endDate: end, status: data.status || 'planned',
+      ownerId: data.ownerId || '', goal: data.goal || '', channels: JSON.stringify(Array.isArray(data.channels) ? data.channels : []),
+      desc: data.desc || '', results: data.results !== undefined ? (data.results || '') : undefined,
+      updatedAt: new Date().toISOString()
+    };
+    // rozpočet smí měnit jen vedení; ostatním se neposílá ani nepřepisuje
+    if (_mkIsManager() && data.budget !== undefined) row.budget = (data.budget === '' || data.budget === null) ? '' : Number(data.budget) || 0;
+    if (existing) {
+      if (row.results === undefined) delete row.results;
+      updateRowByHeaders(SHEETS.CAMPAIGNS, 'id', data.id, row);
+      const fresh = readSheet(SHEETS.CAMPAIGNS).items.find(function(r){ return r.id === data.id; });
+      if (existing.ownerId !== row.ownerId && row.ownerId && row.ownerId !== _authUid) {
+        notifyUser(row.ownerId, 'task', '📣', 'Máte na starost kampaň: ' + title, 'marketing');
+      }
+      return { success: true, campaign: _mkCampaignOut(fresh, _mkIsManager()) };
+    }
+    const id = 'camp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    row.id = id;
+    if (row.results === undefined) row.results = '';
+    if (row.budget === undefined) row.budget = '';
+    row.attachments = '[]';
+    row.createdBy = data.createdBy || _authUid || '';
+    row.createdByName = data.createdByName || '';
+    row.createdAt = new Date().toISOString();
+    appendByHeaders(SHEETS.CAMPAIGNS, row);
+    if (row.ownerId && row.ownerId !== _authUid) notifyUser(row.ownerId, 'task', '📣', 'Máte na starost kampaň: ' + title, 'marketing');
+    const created = readSheet(SHEETS.CAMPAIGNS).items.find(function(r){ return r.id === id; });
+    return { success: true, id: id, campaign: _mkCampaignOut(created || row, _mkIsManager()) };
+  } finally { lock.releaseLock(); }
+}
+
+function deleteCampaign(id) {
+  ensureMarketingSheets();
+  if (!_mkCanEdit()) return _mkDeny();
+  if (!id) return { error: 'Chybí ID kampaně' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const taskIds = readSheet(SHEETS.TASKS).items.filter(function(t){ return String(t.campaignId) === String(id); }).map(function(t){ return t.id; });
+    // smaže úkoly kampaně a jejich komentáře
+    _deleteRowsWhere(SHEETS.TASKS, function(h, r){ return String(r[h.indexOf('campaignId')]) === String(id); });
+    if (taskIds.length) {
+      const set = {}; taskIds.forEach(function(t){ set[String(t)] = true; });
+      _deleteRowsWhere(SHEETS.COMMENTS, function(h, r){ return set[String(r[h.indexOf('taskId')])] && String(r[h.indexOf('entityType')] || 'task') === 'task'; });
+    }
+    _deleteRowsWhere(SHEETS.COMMENTS, function(h, r){ return String(r[h.indexOf('taskId')]) === String(id) && String(r[h.indexOf('entityType')]) === 'campaign'; });
+    deleteRowByCol(SHEETS.CAMPAIGNS, 'id', id);
+    return { success: true, deletedTasks: taskIds };
+  } finally { lock.releaseLock(); }
+}
+
+// Smaže řádky, pro které predicate(headers, row) vrátí true. Souvislé bloky maže najednou.
+function _deleteRowsWhere(name, predicate) {
+  const sheet = getSheet(name);
+  const data = sheet.getDataRange().getValues();
+  if (data.length <= 1) return 0;
+  const h = data[0];
+  let removed = 0;
+  for (let i = data.length - 1; i >= 1; i--) {
+    if (!predicate(h, data[i])) continue;
+    let j = i;
+    while (j - 1 >= 1 && predicate(h, data[j - 1])) j--;
+    sheet.deleteRows(j + 1, i - j + 1);
+    removed += i - j + 1;
+    i = j;
+  }
+  return removed;
+}
+
+function addCampaignAttachment(data) {
+  ensureMarketingSheets();
+  const camp = readSheet(SHEETS.CAMPAIGNS).items.find(function(r){ return r.id === data.campaignId; });
+  if (!camp) return { error: 'Kampaň nenalezena' };
+  if (!data.fileData || !data.fileName) return { error: 'Chybí soubor' };
+  const saved = saveFileToDrive(data.fileData, data.fileType, data.fileName);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const fresh = readSheet(SHEETS.CAMPAIGNS).items.find(function(r){ return r.id === data.campaignId; });
+    const atts = tryParseJSON(fresh.attachments, []);
+    atts.push({ name: data.fileName, url: saved.url, fileId: saved.id, uploadedAt: new Date().toISOString(), uploadedByName: data.uploadedByName || '' });
+    updateRowByHeaders(SHEETS.CAMPAIGNS, 'id', data.campaignId, { attachments: JSON.stringify(atts) });
+    return { success: true, attachments: atts };
+  } finally { lock.releaseLock(); }
+}
+
+// Hromadné založení úkolů kampaně (ze šablony). Každý řešitel dostane JEDEN souhrnný mail.
+function addCampaignTasks(data) {
+  ensureMarketingSheets();
+  if (!_mkCanEdit()) return _mkDeny();
+  const camp = readSheet(SHEETS.CAMPAIGNS).items.find(function(r){ return r.id === data.campaignId; });
+  if (!camp) return { error: 'Kampaň nenalezena' };
+  const list = Array.isArray(data.tasks) ? data.tasks : [];
+  if (!list.length) return { error: 'Žádné úkoly k vytvoření' };
+  if (list.length > 60) return { error: 'Najednou jde vytvořit max. 60 úkolů' };
+  const sheet = getSheet(SHEETS.TASKS);
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  if (headers.indexOf('campaignId') < 0) return { error: 'V listu Úkoly chybí sloupec campaignId. Spusťte v Apps Script funkci setup.' };
+  const now = new Date().toISOString();
+  const created = [];
+  const rows = list.map(function(t, i) {
+    const id = 'task_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5);
+    const obj = { id: id, title: String(t.title || '').trim() || 'Úkol kampaně', desc: t.desc || '', segment: 'Marketing',
+      priority: t.priority || 'medium', status: 'todo', assignees: JSON.stringify(Array.isArray(t.assignees) ? t.assignees : []),
+      dependsOn: '[]', deadline: t.deadline || '', createdBy: data.createdBy || _authUid || '', createdByName: data.createdByName || '',
+      createdAt: now, completedAt: '', attachments: '[]', remindedAt: '', statusChangedAt: '', campaignId: data.campaignId };
+    created.push({ id: id, title: obj.title, desc: obj.desc, segment: obj.segment, priority: obj.priority, status: 'todo',
+      assignees: Array.isArray(t.assignees) ? t.assignees : [], dependsOn: [], deadline: obj.deadline, createdBy: obj.createdBy,
+      createdByName: obj.createdByName, createdAt: now, completedAt: '', attachments: [], campaignId: data.campaignId });
+    return headers.map(function(h){ return obj[h] !== undefined ? obj[h] : ''; });
+  });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, headers.length).setValues(rows);
+  } finally { lock.releaseLock(); }
+  // souhrnná notifikace na každého řešitele
+  const byUser = {};
+  created.forEach(function(t){ t.assignees.forEach(function(uid){ (byUser[uid] = byUser[uid] || []).push(t); }); });
+  Object.keys(byUser).forEach(function(uid) {
+    const mine = byUser[uid];
+    notifyUser(uid, 'task', '📌', 'Kampaň „' + camp.title + '“: přiděleno ' + mine.length + ' úkolů', 'marketing');
+    const e = empById(uid);
+    if (!e || !e.email || e.email.indexOf('@') < 0) return;
+    try {
+      mine.sort(function(a, b){ return String(a.deadline).localeCompare(String(b.deadline)); });
+      const rowsHtml = mine.map(function(t){
+        return '<div style="padding:10px 14px;border-bottom:1px solid #e8e5dd;font-size:14px;color:#3d301f;"><strong>' + _h(t.title) + '</strong>' +
+          (t.deadline ? '<span style="color:#9c7852;font-size:12px;"> · do ' + _h(fmtDateCz(t.deadline)) + '</span>' : '') + '</div>';
+      }).join('');
+      const body = '<p style="color:#3d301f;font-size:15px;margin:0 0 18px;">Dobrý den ' + _h(e.name) + ',</p>' +
+        '<p style="color:#3d301f;font-size:15px;margin:0 0 16px;">v marketingovém kalendáři vám byly přiděleny úkoly ke kampani <strong>' + _h(camp.title) + '</strong>:</p>' +
+        '<div style="background:#f5f3ee;border-left:4px solid #13302e;margin-bottom:22px;">' + rowsHtml + '</div>' + btnHtml('Otevřít marketingový kalendář', PORTAL_URL);
+      GmailApp.sendEmail(e.email, 'Vista Portál: Úkoly kampaně ' + camp.title, 'Nové úkoly ke kampani ' + camp.title + '. ' + PORTAL_URL,
+        { htmlBody: emailShell('Marketingový kalendář', body), name: 'Vista Resort' });
+    } catch (err) { Logger.log('campaign tasks mail: ' + err.message); }
+  });
+  return { success: true, tasks: created };
+}
+
+function notifyCampaignComment(campaignId, authorId, authorName, text) {
+  try {
+    const camp = readSheet(SHEETS.CAMPAIGNS).items.find(function(r){ return r.id === campaignId; });
+    if (!camp) return;
+    const msg = (authorName || 'Někdo') + ' ke kampani „' + camp.title + '“: ' + String(text || '').slice(0, 80);
+    const targets = {};
+    if (camp.ownerId) targets[camp.ownerId] = true;
+    readSheet(SHEETS.TASKS).items.forEach(function(t){
+      if (String(t.campaignId) === String(campaignId)) tryParseJSON(t.assignees, []).forEach(function(u){ targets[u] = true; });
+    });
+    ['__owner__', '__gm__', '__admin__'].forEach(function(r){ targets[r] = true; });
+    delete targets[authorId];
+    Object.keys(targets).forEach(function(uid){ notifyUser(uid, 'task', '💬', msg, 'marketing'); });
+  } catch (err) { Logger.log('campaign comment notif: ' + err.message); }
+}
+
+function saveCampaignTemplate(data) {
+  ensureMarketingSheets();
+  if (!_mkCanEdit()) return _mkDeny();
+  const title = String(data.title || '').trim();
+  if (!title) return { error: 'Chybí název šablony' };
+  const items = (Array.isArray(data.items) ? data.items : []).filter(function(it){ return it && String(it.title || '').trim(); }).map(function(it){
+    return { title: String(it.title).trim(), desc: it.desc || '', anchor: it.anchor === 'end' ? 'end' : 'start',
+      offset: parseInt(it.offset) || 0, priority: ['low','medium','high'].indexOf(it.priority) >= 0 ? it.priority : 'medium',
+      assigneeId: it.assigneeId || '' };
+  });
+  if (!items.length) return { error: 'Šablona musí mít aspoň jeden úkol' };
+  const row = { title: title, service: data.service || '', durationDays: Math.max(1, parseInt(data.durationDays) || 14), items: JSON.stringify(items) };
+  const existing = data.id ? readSheet(SHEETS.CAMP_TEMPLATES).items.find(function(r){ return r.id === data.id; }) : null;
+  if (existing) {
+    updateRowByHeaders(SHEETS.CAMP_TEMPLATES, 'id', data.id, row);
+    row.id = data.id; row.createdAt = existing.createdAt;
+  } else {
+    row.id = 'ctpl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    row.createdAt = new Date().toISOString();
+    appendByHeaders(SHEETS.CAMP_TEMPLATES, row);
+  }
+  return { success: true, template: _mkTemplateOut(row) };
+}
+function deleteCampaignTemplate(id) {
+  ensureMarketingSheets();
+  if (!_mkCanEdit()) return _mkDeny();
+  deleteRowByCol(SHEETS.CAMP_TEMPLATES, 'id', id);
+  return { success: true };
+}
+
+// Výchozí šablony (vloží se jednou při založení listu). Posun je ve dnech od začátku nebo konce kampaně.
+function seedCampaignTemplates() {
+  const T = function(title, anchor, offset, priority, desc) { return { title: title, anchor: anchor, offset: offset, priority: priority || 'medium', desc: desc || '', assigneeId: '' }; };
+  const seeds = [
+    { title: 'Sezónní kampaň', service: '', durationDays: 28, items: [
+      T('Brief kampaně: cíl, cílovka, nabídka, kanály', 'start', -28, 'high'),
+      T('Texty a kreativy (foto, video)', 'start', -21),
+      T('Schválení kreativ a textů', 'start', -14, 'high'),
+      T('Nastavení reklam (Meta, Google) a měření', 'start', -10),
+      T('Informovat recepci a tým o kampani', 'start', -5),
+      T('Spuštění kampaně', 'start', 0, 'high'),
+      T('Kontrola výkonu a úprava reklam', 'start', 7),
+      T('Vyhodnocení: leady, prodeje, náklady', 'end', 3, 'high')
+    ]},
+    { title: 'Vouchery ke svátku', service: 'Vouchery', durationDays: 21, items: [
+      T('Brief voucherové kampaně', 'start', -35, 'high'),
+      T('Kontrola voucherů v e-shopu a rezervačním systému', 'start', -28, 'high'),
+      T('Kreativy a texty', 'start', -21),
+      T('Schválení kreativ', 'start', -14),
+      T('Informovat recepci', 'start', -3),
+      T('Spuštění reklam', 'start', 0, 'high'),
+      T('E-mail stávajícím klientům', 'start', 2),
+      T('Kontrola prodejů a úprava reklam', 'start', 7),
+      T('Vyhodnocení prodaných voucherů', 'end', 3, 'high')
+    ]},
+    { title: 'Influencer kampaň', service: '', durationDays: 30, items: [
+      T('Výběr influencerů a podmínky spolupráce', 'start', -28, 'high'),
+      T('Oslovení influencerů', 'start', -21),
+      T('Potvrzení termínů návštěv', 'start', -14),
+      T('Příprava týmu na návštěvy', 'start', -3),
+      T('Kontrola publikovaných výstupů', 'start', 7),
+      T('Vyhodnocení dosahu a rezervací', 'end', 3, 'high')
+    ]},
+    { title: 'Event v resortu', service: 'Eventy & firmy', durationDays: 1, items: [
+      T('Brief eventu a program', 'start', -42, 'high'),
+      T('Kreativy a pozvánka', 'start', -35),
+      T('Spuštění prodeje nebo registrací', 'start', -28, 'high'),
+      T('PR a partneři', 'start', -21),
+      T('Připomínka hostům', 'start', -7),
+      T('Foto a video z eventu', 'start', 0),
+      T('Vyhodnocení a poděkování hostům', 'end', 3, 'high')
+    ]}
+  ];
+  seeds.forEach(function(sd, i) {
+    appendByHeaders(SHEETS.CAMP_TEMPLATES, { id: 'ctpl_seed_' + (i + 1), title: sd.title, service: sd.service, durationDays: sd.durationDays,
+      items: JSON.stringify(sd.items), createdAt: new Date().toISOString() });
+  });
+}
+
+// ── Pondělní souhrn pro vedení (spouštěč: setupMarketingTrigger) ──
+function _mkDayKey(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d.getTime()) ? '' : Utilities.formatDate(d, MK_TZ, 'yyyy-MM-dd'); }
+function _mkAddDays(ymd, n) { const p = ymd.split('-').map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n, 12)); return Utilities.formatDate(d, 'UTC', 'yyyy-MM-dd'); }
+function sendWeeklyMarketingDigest() {
+  try {
+    ensureMarketingSheets();
+    const today = Utilities.formatDate(new Date(), MK_TZ, 'yyyy-MM-dd');
+    const p = today.split('-').map(Number);
+    const dow = (new Date(Date.UTC(p[0], p[1] - 1, p[2], 12)).getUTCDay() + 6) % 7;
+    const thisMon = _mkAddDays(today, -dow), thisSun = _mkAddDays(thisMon, 6), lastMon = _mkAddDays(thisMon, -7);
+    const camps = readSheet(SHEETS.CAMPAIGNS).items.filter(function(r){ return r.id; }).map(function(r){ return _mkCampaignOut(r, false); });
+    const campById = {}; camps.forEach(function(c){ campById[c.id] = c; });
+    const emps = getEmployees().employees;
+    const who = function(ids){ return (ids || []).map(function(id){ const e = emps.find(function(x){ return x.id === id; }); return e ? e.name : ''; }).filter(Boolean).join(', ') || 'nepřiřazeno'; };
+    const mkTasks = getTasks().tasks.filter(function(t){ return t.campaignId || String(t.segment) === 'Marketing'; });
+    const lastWeek = mkTasks.filter(function(t){ const k = _mkDayKey(t.deadline); return k >= lastMon && k < thisMon; });
+    const lastDone = lastWeek.filter(function(t){ return t.status === 'done'; });
+    const overdue = mkTasks.filter(function(t){ const k = _mkDayKey(t.deadline); return k && k < thisMon && t.status !== 'done'; });
+    const thisWeek = mkTasks.filter(function(t){ const k = _mkDayKey(t.deadline); return k >= thisMon && k <= thisSun && t.status !== 'done'; });
+    const running = camps.filter(function(c){ return c.status !== 'cancelled' && c.startDate <= thisSun && c.endDate >= thisMon; });
+    if (!lastWeek.length && !overdue.length && !thisWeek.length && !running.length) return;
+    const line = function(t, red){ const c = campById[t.campaignId];
+      return '<div style="padding:8px 0;border-bottom:1px solid #eee7d8;font-size:14px;color:#3d301f;"><strong>' + _h(t.title) + '</strong>' +
+        (c ? ' <span style="color:#9c7852;font-size:12px;">· ' + _h(c.title) + '</span>' : '') +
+        '<div style="font-size:12px;color:' + (red ? '#9c3a2e' : '#6f6757') + ';">' + _h(who(t.assignees)) + (t.deadline ? ' · termín ' + _h(fmtDateShort(t.deadline)) : '') + '</div></div>'; };
+    const block = function(title, html){ return '<div style="margin-bottom:24px;"><div style="font-family:Georgia,serif;font-size:18px;color:#13302e;border-bottom:2px solid #dfc196;padding-bottom:6px;margin-bottom:8px;">' + title + '</div>' + html + '</div>'; };
+    let inner = '';
+    const pct = lastWeek.length ? Math.round(lastDone.length / lastWeek.length * 100) : 100;
+    inner += block('Minulý týden', '<div style="font-size:14px;color:#3d301f;">Splněno <strong>' + lastDone.length + ' z ' + lastWeek.length + '</strong> úkolů (' + pct + ' %).</div>');
+    if (overdue.length) inner += block('Po termínu (' + overdue.length + ')', overdue.map(function(t){ return line(t, true); }).join(''));
+    inner += block('Tento týden (' + thisWeek.length + ')', thisWeek.length ? thisWeek.map(function(t){ return line(t, false); }).join('') : '<div style="font-size:13px;color:#9c7852;">Žádné úkoly.</div>');
+    if (running.length) inner += block('Běžící kampaně', running.map(function(c){ return '<div style="font-size:14px;color:#3d301f;padding:4px 0;">' + _h(c.title) + ' <span style="color:#9c7852;font-size:12px;">· ' + _h(c.service) + ' · ' + _h(fmtDateShort(c.startDate)) + ' až ' + _h(fmtDateShort(c.endDate)) + '</span></div>'; }).join(''));
+    const body = '<p style="color:#3d301f;font-size:15px;margin:0 0 20px;">Dobrý den, přehled marketingového kalendáře:</p>' + inner + btnHtml('Otevřít marketingový kalendář', PORTAL_URL);
+    const html = emailShell('Marketing: týdenní přehled', body);
+    sendToManagement('Vista Portál: Marketing, týden od ' + fmtDateShort(thisMon), 'Týdenní přehled marketingu. ' + PORTAL_URL, html);
+    if (OWNER_EMAIL) { try { GmailApp.sendEmail(OWNER_EMAIL, 'Vista Portál: Marketing, týden od ' + fmtDateShort(thisMon), 'Týdenní přehled marketingu. ' + PORTAL_URL, { htmlBody: html, name: 'Vista Resort' }); } catch (e) {} }
+  } catch (err) { Logger.log('weekly marketing digest: ' + err.message); }
+}
+// Spusť ručně jednou: pondělní souhrn marketingu v 7:00.
+function setupMarketingTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function(t){ if (t.getHandlerFunction() === 'sendWeeklyMarketingDigest') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('sendWeeklyMarketingDigest').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).inTimezone(MK_TZ).create();
+  Logger.log('Spouštěč nastaven: pondělní souhrn marketingu v 7:00.');
+}
+function testMarketingDigest() { sendWeeklyMarketingDigest(); Logger.log('Souhrn marketingu odeslán ručně.'); }
