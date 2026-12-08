@@ -984,6 +984,124 @@ a { color: inherit; }
   .mk-detail-title { font-size:22px; }
   .mk-nav-label { font-size:16px; }
 }
+/* ---- monday.com styl ---- */
+.mk-views { display:flex; align-items:center; gap:4px; border-bottom:1px solid var(--line); margin-bottom:14px; flex-wrap:wrap; }
+.mk-view { border:none; background:none; padding:10px 14px 11px; font:600 14px var(--sans); color:var(--ink-soft); cursor:pointer; border-bottom:2.5px solid transparent; margin-bottom:-1px; display:inline-flex; gap:7px; align-items:center; border-radius:8px 8px 0 0; }
+.mk-view span { font-size:13px; opacity:.7; }
+.mk-view:hover { background:var(--paper-2); color:var(--ink); }
+.mk-view.active { color:#0073ea; border-bottom-color:#0073ea; }
+.mk-views .mk-nav { padding-bottom:6px; }
+.mk-filters { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
+.mk-search { display:flex; align-items:center; gap:6px; background:var(--card); border:1px solid #c3c6d4; border-radius:6px; padding:0 10px; height:34px; min-width:240px; }
+.mk-search span { color:#676879; font-size:16px; }
+.mk-search input { border:none; outline:none; font:14px var(--sans); color:#323338; background:transparent; width:100%; }
+.mk-search:focus-within { border-color:#0073ea; }
+.mk-tselect { height:34px; border:1px solid #c3c6d4; border-radius:6px; background:var(--card); font:13.5px var(--sans); color:#323338; padding:0 28px 0 10px; cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23676879' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 9px center; }
+.mk-tbtn { height:34px; border:1px solid #c3c6d4; border-radius:6px; background:var(--card); font:600 13px var(--sans); color:#323338; padding:0 12px; cursor:pointer; white-space:nowrap; }
+.mk-tbtn:hover { background:#f0f3ff; border-color:#0073ea; }
+.mk-tbtn.on { background:#cce5ff; border-color:#0073ea; color:#0060b9; }
+.mk-tbtn.primary { background:#0073ea; border-color:#0073ea; color:#fff; }
+.mk-tbtn.primary:hover { background:#0060b9; }
+.mk-label { display:inline-block; color:#fff; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:4px; white-space:nowrap; line-height:1.4; }
+.mk-group { margin-bottom:30px; }
+.mk-ghead { display:flex; align-items:center; gap:10px; padding:0 0 8px 2px; flex-wrap:wrap; }
+.mk-caret { border:none; background:none; color:var(--g); font-size:15px; cursor:pointer; width:22px; height:22px; border-radius:4px; transition:transform .15s; padding:0; }
+.mk-caret:hover { background:var(--paper-2); }
+.mk-caret.closed { transform:rotate(-90deg); }
+.mk-gtitle { font:600 17px var(--sans); color:var(--g); }
+.mk-gtitle.link { cursor:pointer; }
+.mk-gtitle.link:hover { text-decoration:underline; text-underline-offset:3px; }
+.mk-ghead.danger .mk-gtitle { color:#e2445c; }
+.mk-gmeta { font-size:12.5px; color:#676879; }
+.mk-gcount { margin-left:auto; font-size:12.5px; color:#676879; }
+.mk-table { background:var(--card); border:1px solid #d0d4e4; border-radius:8px; overflow:hidden; }
+.mk-row { display:grid; grid-template-columns:6px minmax(0,1fr) 120px 140px 120px 120px; align-items:stretch; min-height:40px; border-top:1px solid #e6e9ef; }
+.mk-row:first-child { border-top:none; }
+.mk-row > .mk-c { border-left:1px solid #e6e9ef; display:flex; align-items:center; justify-content:center; font-size:13.5px; color:#323338; min-width:0; padding:0 8px; }
+.mk-strip { align-self:stretch; }
+.mk-row > .mk-c-name { justify-content:flex-start; gap:8px; padding:0 10px 0 12px; cursor:pointer; border-left:none; }
+.mk-head { min-height:34px; background:var(--card); }
+.mk-head > .mk-c { font-size:12px; font-weight:600; color:#676879; cursor:default; }
+.mk-head .mk-strip { background:var(--g); opacity:.9; }
+.mk-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
+.mk-row:not(.mk-head):not(.mk-foot):not(.mk-addrow):not(.mk-emptyrow):hover { background:#f5f6f8; }
+.mk-row:hover .mk-name { color:#0073ea; }
+.mk-row.is-done .mk-name { color:#9699a6; text-decoration:line-through; }
+.mk-subcamp { font-size:11.5px; color:#676879; background:#f0f1f5; padding:2px 8px; border-radius:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px; }
+.mk-icons { margin-left:auto; display:flex; gap:8px; align-items:center; flex-shrink:0; }
+.mk-ico { font-size:12px; color:#676879; }
+.mk-bubble { font-size:13px; opacity:.28; display:inline-flex; align-items:center; gap:3px; }
+.mk-row:hover .mk-bubble { opacity:.6; }
+.mk-bubble.has { opacity:1; }
+.mk-bubble b { font-size:10.5px; background:#0073ea; color:#fff; border-radius:9px; padding:0 5px; line-height:16px; }
+.mk-cell-label { color:#fff !important; font-weight:600; border-left:1px solid #fff !important; font-size:13px; text-align:center; }
+.mk-cell-label.edit { cursor:pointer; position:relative; }
+.mk-cell-label.edit:hover { filter:brightness(0.92); }
+.mk-cell-label.edit:hover::after { content:''; position:absolute; top:0; right:0; border-style:solid; border-width:0 9px 9px 0; border-color:transparent rgba(0,0,0,.18) transparent transparent; }
+.mk-c-owner.edit, .mk-c-date.edit { cursor:pointer; }
+.mk-c-owner.edit:hover, .mk-c-date.edit:hover { background:#e6f0ff; }
+.mk-c-date.over { color:#e2445c !important; font-weight:600; }
+.mk-c-date.today { color:#d17a00 !important; font-weight:600; }
+.mk-warn { display:inline-flex; width:16px; height:16px; border-radius:50%; background:#e2445c; color:#fff; font-size:11px; font-weight:700; align-items:center; justify-content:center; margin-right:6px; }
+.mk-av { width:26px; height:26px; border-radius:50%; color:#fff; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; border:2px solid #fff; flex-shrink:0; font-family:var(--sans); }
+.mk-avs { display:inline-flex; }
+.mk-avs .mk-av + .mk-av { margin-left:-8px; }
+.mk-av.more { background:#676879; }
+.mk-av.empty { background:#fff; color:#c3c6d4; border:1.5px dashed #c3c6d4; font-size:15px; }
+.mk-foot { min-height:36px; background:#fafbfc; }
+.mk-foot > .mk-c { border-left-color:transparent; padding:0 8px; }
+.mk-foot > .mk-c-st, .mk-foot > .mk-c-pr { border-left:1px solid #e6e9ef; }
+.mk-battery { display:flex; width:100%; height:22px; border-radius:3px; overflow:hidden; background:#e6e9ef; }
+.mk-battery span { height:100%; }
+.mk-battery.empty { opacity:.5; }
+.mk-stat .mk-battery { height:8px; margin-top:8px; border-radius:4px; }
+.mk-camp-row .mk-battery { height:10px; border-radius:5px; }
+.mk-addrow > .mk-c-name { cursor:text; padding:0 8px; }
+.mk-addinput { width:100%; border:1px solid transparent; background:transparent; font:13.5px var(--sans); color:#323338; padding:6px 8px; border-radius:4px; outline:none; }
+.mk-addinput:hover { border-color:#c3c6d4; }
+.mk-addinput:focus { border-color:#0073ea; background:#fff; }
+.mk-emptyrow > .mk-c-name { cursor:default; }
+.mk-row .mk-day-m { display:none; font-size:11.5px; color:#676879; white-space:nowrap; }
+.mk-row .mk-day-m.over { color:#e2445c; font-weight:600; }
+.mk-gbar { width:5px; height:26px; border-radius:3px; flex-shrink:0; }
+.mk-run-chip { border-left:4px solid var(--g); }
+.mk-run-chip .mk-label { margin-left:4px; }
+/* popover */
+.mk-pop { position:fixed; z-index:1000; display:none; background:#fff; border-radius:8px; box-shadow:0 8px 28px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06); padding:10px; min-width:180px; max-width:300px; font-family:var(--sans); }
+.mk-pop-labels { display:flex; flex-direction:column; gap:6px; width:170px; }
+.mk-pop-label { border:none; color:#fff; font:600 13px var(--sans); padding:9px 10px; border-radius:4px; cursor:pointer; text-align:center; }
+.mk-pop-label:hover { filter:brightness(.92); }
+.mk-pop-label.cur { box-shadow:0 0 0 2px #fff, 0 0 0 4px #323338; }
+.mk-pop-title { font-size:12px; font-weight:600; color:#676879; margin:0 2px 8px; }
+.mk-pop-people { max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:2px; width:260px; }
+.mk-pop-person { display:flex; align-items:center; gap:9px; padding:6px 6px; border-radius:6px; cursor:pointer; font-size:13.5px; color:#323338; }
+.mk-pop-person:hover { background:#f0f3ff; }
+.mk-pop-person input { accent-color:#0073ea; width:16px; height:16px; }
+.mk-pop-person small { display:block; font-size:11px; color:#676879; }
+.mk-pop-actions, .mk-pop-quick { display:flex; gap:6px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap; }
+.mk-pop-quick { justify-content:flex-start; }
+.mk-pop-date { width:100%; height:36px; border:1px solid #c3c6d4; border-radius:6px; padding:0 10px; font:14px var(--sans); }
+/* rok: pruhy plnou barvou skupiny */
+.mk-bar { border-radius:5px; }
+.mk-bar.st-preparing { background:var(--c); color:#fff; opacity:.72; }
+.mk-bar.st-running { background:var(--c); color:#fff; }
+.mk-bar.st-done { background:var(--c); color:#fff; opacity:.38; border-color:var(--c); }
+.mk-legend .mk-bar { --c:#579bfc; --bg:#e5effe; }
+@media (max-width: 860px) {
+  .mk-row { grid-template-columns:6px minmax(0,1fr) 44px 108px 0 92px; }
+  .mk-row > .mk-c-pr { display:none; }
+  .mk-search { min-width:0; flex:1 1 100%; }
+}
+@media (max-width: 560px) {
+  .mk-row { grid-template-columns:6px minmax(0,1fr) 40px 96px; }
+  .mk-row > .mk-c-date { display:none; }
+  .mk-row > .mk-c-st { font-size:12px; }
+  .mk-subcamp { display:none; }
+  .mk-row .mk-day-m { display:inline; }
+  .mk-gmeta { flex-basis:100%; order:5; }
+}
+
+.mk-toolbar { display:block; }
 </style>
 
 </head>
@@ -5101,25 +5219,38 @@ async function deleteRequest(id) {
 // Úkoly kampaní jsou běžné úkoly (tasks) s polem campaignId, takže mají
 // detail, komentáře, přílohy, notifikace a urgence jako ostatní úkoly.
 // ============================================================
+// Barvy skupin (služeb) ve stylu monday.com
 const MK_SERVICES = [
-  { key:'Hotel',            color:'#2c5a7a', bg:'#e6eef4' },
-  { key:'Wellness & spa',   color:'#5b6f43', bg:'#eef2e4' },
-  { key:'Euphemia',         color:'#876012', bg:'#f6efdf' },
-  { key:'Tenis & akademie', color:'#6a3a82', bg:'#efe7f4' },
-  { key:'Eventy & firmy',   color:'#364c93', bg:'#e7eaf5' },
-  { key:'Svatby',           color:'#97385a', bg:'#f6e8ec' },
-  { key:'Členství',         color:'#13302e', bg:'#e4ebe9' },
-  { key:'Vouchery',         color:'#8a6238', bg:'#f3ebdf' },
-  { key:'Vista Park',       color:'#46553a', bg:'#e9ece2' },
-  { key:'Celá Vista',       color:'#5f6357', bg:'#efeadf' }
+  { key:'Hotel',            color:'#579bfc', bg:'#e5effe' },
+  { key:'Wellness & spa',   color:'#037f4c', bg:'#dcf0e7' },
+  { key:'Euphemia',         color:'#ff642e', bg:'#ffe8df' },
+  { key:'Tenis & akademie', color:'#a25ddc', bg:'#f1e6fa' },
+  { key:'Eventy & firmy',   color:'#225091', bg:'#e0e8f4' },
+  { key:'Svatby',           color:'#e2445c', bg:'#fce4e8' },
+  { key:'Členství',         color:'#175a63', bg:'#dcebed' },
+  { key:'Vouchery',         color:'#d5a100', bg:'#fff4cc' },
+  { key:'Vista Park',       color:'#7fb519', bg:'#eef7dc' },
+  { key:'Celá Vista',       color:'#676879', bg:'#ececf0' }
 ];
-const MK_OTHER = { key:'Ostatní', color:'#5f6357', bg:'#efeadf' };
+const MK_OTHER = { key:'Ostatní', color:'#676879', bg:'#ececf0' };
 const MK_STATUSES = [
-  { key:'planned',   label:'Plán' },
-  { key:'preparing', label:'Příprava' },
-  { key:'running',   label:'Běží' },
-  { key:'done',      label:'Hotovo' },
-  { key:'cancelled', label:'Zrušeno' }
+  { key:'planned',   label:'Plán',     color:'#c4c4c4' },
+  { key:'preparing', label:'Příprava', color:'#fdab3d' },
+  { key:'running',   label:'Běží',     color:'#0086c0' },
+  { key:'done',      label:'Hotovo',   color:'#00c875' },
+  { key:'cancelled', label:'Zrušeno',  color:'#e2445c' }
+];
+// Stavy a priority úkolů (stejné klíče jako v Úkolech)
+const MK_TASK_STATUS = [
+  { key:'todo',       label:'Zadáno',      color:'#c4c4c4' },
+  { key:'inprogress', label:'Probíhá',     color:'#fdab3d' },
+  { key:'review',     label:'Ke kontrole', color:'#a25ddc' },
+  { key:'done',       label:'Hotovo',      color:'#00c875' }
+];
+const MK_PRIORITY = [
+  { key:'high',   label:'Vysoká',  color:'#401694' },
+  { key:'medium', label:'Střední', color:'#5559df' },
+  { key:'low',    label:'Nízká',   color:'#579bfc' }
 ];
 const MK_CHANNELS = ['Meta (FB, IG)', 'Google Ads', 'E-mail', 'Web', 'PR a média', 'Influenceři', 'Partneři', 'Tisk a outdoor', 'Recepce a on-site'];
 const MK_MONTHS = ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
@@ -5128,7 +5259,11 @@ const MK_DAYS = ['Po','Út','St','Čt','Pá','So','Ne'];
 
 let campaigns = [], campaignTemplates = [];
 let mkBackendReady = true;          // false = server ještě nemá nový Code.gs
-let mkView = 'year';                // 'year' | 'week' | 'templates'
+let mkView = 'board';               // 'board' | 'week' | 'year' | 'templates'
+let mkSearch = '';
+let mkHideDone = false;
+let mkScope = 'active';             // 'active' | 'all' | 'archive'
+let mkCollapsed = new Set();        // sbalené skupiny (id kampaní)
 let mkYear = new Date().getFullYear();
 let mkWeekStart = null;             // Date (pondělí)
 let mkWeekPerson = '';
@@ -5144,6 +5279,10 @@ function mkIsManager() { return isOwner || isAdmin; }
 function mkCanEdit() {
   if (isOwner || isAdmin || isSegmentManager) return true;
   return String(currentUser?.dept || '').toLowerCase() === 'marketing';
+}
+function mkCanEditTask(t) {
+  if (!t) return false;
+  return isOwner || isAdmin || mkCanEdit() || t.createdBy === (currentUser?.id || '');
 }
 function mkCanTouchTask(t) {
   if (!t) return false;
@@ -5199,7 +5338,24 @@ function mkCampProgress(cid) { const l = mkCampTasks(cid); const done = l.filter
 function mkEmpName(id) { const e = employees.find(x => x.id === id); return e ? e.name : ''; }
 function mkMarketingTasks() { return tasks.filter(t => t.campaignId || t.segment === 'Marketing'); }
 function mkSvcChip(key) { const s = mkService(key); return `<span class="mk-svc-chip" style="background:${s.bg};color:${s.color}"><span class="mk-svc-dot" style="background:${s.color}"></span>${esc(s.key)}</span>`; }
-function mkStatusPill(k) { return `<span class="mk-st ${esc(k)}">${esc(mkStatusLabel(k))}</span>`; }
+function mkStatusColor(k) { const s = MK_STATUSES.find(x => x.key === k); return s ? s.color : '#c4c4c4'; }
+function mkStatusPill(k) { return `<span class="mk-label" style="background:${mkStatusColor(k)}">${esc(mkStatusLabel(k))}</span>`; }
+function mkTaskSt(k) { return MK_TASK_STATUS.find(x => x.key === k) || MK_TASK_STATUS[0]; }
+function mkPrio(k) { return MK_PRIORITY.find(x => x.key === k) || MK_PRIORITY[1]; }
+function mkAvatarHtml(id, size) {
+  const name = mkEmpName(id);
+  if (!name) return '';
+  let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  const cols = ['#579bfc', '#00c875', '#fdab3d', '#a25ddc', '#e2445c', '#225091', '#ff642e', '#037f4c', '#bb3354', '#175a63'];
+  return `<span class="mk-av" style="background:${cols[h % cols.length]};${size ? `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px` : ''}" title="${escAttr(name)}">${esc(initials(name))}</span>`;
+}
+// Barevný souhrnný pruh (battery) z počtů
+function mkBattery(items, palette) {
+  const total = items.length;
+  if (!total) return '<div class="mk-battery empty"></div>';
+  const segs = palette.map(p => ({ p, n: items.filter(x => x === p.key).length })).filter(s => s.n);
+  return `<div class="mk-battery" title="${escAttr(segs.map(s => s.p.label + ': ' + s.n).join(' · '))}">${segs.map(s => `<span style="width:${s.n / total * 100}%;background:${s.p.color}"></span>`).join('')}</div>`;
+}
 function mkFmtMoney(n) { if (n === '' || n === null || n === undefined) return '—'; return Number(n).toLocaleString('cs-CZ') + ' Kč'; }
 function mkNotReady() {
   if (DEMO_MODE() || mkBackendReady) return false;
@@ -5243,12 +5399,16 @@ function renderMarketing() {
   if (banner) banner.innerHTML = (!DEMO_MODE() && !mkBackendReady && mkCanEdit())
     ? '<div class="modal-hint mk-banner">Kalendář je připravený, ale backend portálu ještě nemá novou verzi (Code.gs v Apps Script). Do té doby jde kalendář jen prohlížet.</div>' : '';
   renderMkToolbar();
-  if (mkView === 'year') renderMkYear();
+  renderMkContent();
+}
+function renderMkContent() {
+  if (mkView === 'board') renderMkBoard();
+  else if (mkView === 'year') renderMkYear();
   else if (mkView === 'week') renderMkWeek();
   else renderMkTemplates();
 }
 
-function mkSetView(v) { mkView = v; renderMarketing(); }
+function mkSetView(v) { mkView = v; mkClosePop(); renderMarketing(); }
 function mkShiftYear(n) { mkYear += n; renderMarketing(); }
 function mkShiftWeek(n) { mkWeekStart = mkAddDays(mkWeekStart, 7 * n); renderMarketing(); }
 function mkGoToday() { mkWeekStart = mkMonday(new Date()); mkYear = new Date().getFullYear(); renderMarketing(); }
@@ -5257,27 +5417,163 @@ function mkOpenWeekOf(ymd) { const d = mkParse(ymd); if (!d) return; mkWeekStart
 function renderMkToolbar() {
   const el = document.getElementById('mk-toolbar');
   if (!el) return;
-  const views = [['year', 'Rok'], ['week', 'Týden']];
-  if (mkCanEdit()) views.push(['templates', 'Šablony']);
+  const views = [['board', 'Tabule', '▦'], ['week', 'Týden', '◷'], ['year', 'Rok', '▬']];
+  if (mkCanEdit()) views.push(['templates', 'Šablony', '❐']);
   let nav = '';
   if (mkView === 'year') {
-    nav = `<div class="mk-nav"><button class="mk-nav-btn" onclick="mkShiftYear(-1)" aria-label="Předchozí rok">‹</button><span class="mk-nav-label">${mkYear}</span><button class="mk-nav-btn" onclick="mkShiftYear(1)" aria-label="Další rok">›</button>${mkYear !== new Date().getFullYear() ? '<button class="btn-sm secondary" onclick="mkGoToday()" style="padding:7px 14px;font-size:12px">Letos</button>' : ''}</div>`;
+    nav = `<div class="mk-nav"><button class="mk-nav-btn" onclick="mkShiftYear(-1)" aria-label="Předchozí rok">‹</button><span class="mk-nav-label">${mkYear}</span><button class="mk-nav-btn" onclick="mkShiftYear(1)" aria-label="Další rok">›</button>${mkYear !== new Date().getFullYear() ? '<button class="mk-tbtn" onclick="mkGoToday()">Letos</button>' : ''}</div>`;
   } else if (mkView === 'week') {
     const end = mkAddDays(mkWeekStart, 6);
     const isNow = mkYmd(mkWeekStart) === mkYmd(mkMonday(new Date()));
-    nav = `<div class="mk-nav"><button class="mk-nav-btn" onclick="mkShiftWeek(-1)" aria-label="Předchozí týden">‹</button><span class="mk-nav-label">Týden ${mkIsoWeek(mkWeekStart)} <span class="mk-nav-sub">${mkFmtDay(mkYmd(mkWeekStart))} až ${mkFmtDayLong(mkYmd(end))}</span></span><button class="mk-nav-btn" onclick="mkShiftWeek(1)" aria-label="Další týden">›</button>${!isNow ? '<button class="btn-sm secondary" onclick="mkGoToday()" style="padding:7px 14px;font-size:12px">Tento týden</button>' : ''}</div>`;
+    nav = `<div class="mk-nav"><button class="mk-nav-btn" onclick="mkShiftWeek(-1)" aria-label="Předchozí týden">‹</button><span class="mk-nav-label">Týden ${mkIsoWeek(mkWeekStart)} <span class="mk-nav-sub">${mkFmtDay(mkYmd(mkWeekStart))} až ${mkFmtDayLong(mkYmd(end))}</span></span><button class="mk-nav-btn" onclick="mkShiftWeek(1)" aria-label="Další týden">›</button>${!isNow ? '<button class="mk-tbtn" onclick="mkGoToday()">Tento týden</button>' : ''}</div>`;
   }
-  let right = '';
-  if (mkView === 'week') {
-    const opts = ['<option value="">Všichni</option>', '<option value="__me__">Jen moje úkoly</option>']
-      .concat(employees.map(e => `<option value="${escAttr(e.id)}">${esc(e.name)}</option>`)).join('');
-    right = `<select class="filter-select" id="mk-week-person" onchange="mkWeekPerson=this.value;renderMarketing()">${opts}</select>`;
+  let filters = '';
+  if (mkView === 'board' || mkView === 'week') {
+    const people = employees.map(e => `<option value="${escAttr(e.id)}">${esc(e.name)}</option>`).join('');
+    filters = `<div class="mk-filters">
+      <div class="mk-search"><span aria-hidden="true">⌕</span><input type="text" id="mk-search" placeholder="Hledat úkol nebo kampaň" value="${escAttr(mkSearch)}" oninput="mkSearch=this.value;renderMkContent()"></div>
+      <select class="mk-tselect" id="mk-person" onchange="mkWeekPerson=this.value;renderMkContent()"><option value="">Všichni lidé</option><option value="__me__">Jen moje úkoly</option>${people}</select>
+      ${mkView === 'board' ? `<select class="mk-tselect" id="mk-scope" onchange="mkScope=this.value;renderMkContent()"><option value="active">Aktivní a plánované kampaně</option><option value="all">Všechny kampaně</option><option value="archive">Hotové a zrušené</option></select>` : ''}
+      <button class="mk-tbtn${mkHideDone ? ' on' : ''}" onclick="mkHideDone=!mkHideDone;renderMarketing()">${mkHideDone ? '✓ ' : ''}Skrýt hotové</button>
+      ${mkView === 'board' ? `<button class="mk-tbtn" onclick="mkToggleAllGroups()">${mkCollapsed.size ? 'Rozbalit vše' : 'Sbalit vše'}</button>` : ''}
+    </div>`;
   } else if (mkView === 'templates') {
-    right = '<button class="btn-sm secondary" onclick="openMkTemplateEditor()">+ Nová šablona</button>';
+    filters = '<div class="mk-filters"><button class="mk-tbtn primary" onclick="openMkTemplateEditor()">+ Nová šablona</button></div>';
   }
-  el.innerHTML = `<div class="mk-seg">${views.map(v => `<button class="${mkView === v[0] ? 'active' : ''}" onclick="mkSetView('${v[0]}')">${v[1]}</button>`).join('')}</div>${nav}<div class="mk-spacer"></div>${right}`;
-  const sel = document.getElementById('mk-week-person');
-  if (sel) sel.value = mkWeekPerson;
+  el.innerHTML = `<div class="mk-views">${views.map(v => `<button class="mk-view${mkView === v[0] ? ' active' : ''}" onclick="mkSetView('${v[0]}')"><span aria-hidden="true">${v[2]}</span>${v[1]}</button>`).join('')}<div class="mk-spacer"></div>${nav}</div>${filters}`;
+  const ps = document.getElementById('mk-person'); if (ps) ps.value = mkWeekPerson;
+  const sc = document.getElementById('mk-scope'); if (sc) sc.value = mkScope;
+}
+
+// ============================================================
+// TABULKA VE STYLU MONDAY (sdílená pro Tabuli, Týden i detail kampaně)
+// groups: [{ id, title, color, campaign, tasks:[...], addable, danger }]
+// ============================================================
+function mkFilterTasks(list) {
+  const q = mkSearch.trim().toLowerCase();
+  const uid = currentUser?.id || '';
+  return list.filter(t => {
+    if (mkHideDone && t.status === 'done') return false;
+    if (mkWeekPerson === '__me__' && !(t.assignees || []).includes(uid)) return false;
+    if (mkWeekPerson && mkWeekPerson !== '__me__' && !(t.assignees || []).includes(mkWeekPerson)) return false;
+    if (q && !(String(t.title || '').toLowerCase().includes(q) || String(t.desc || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+function mkSortTasks(list) {
+  return list.slice().sort((a, b) => (a.status === 'done') - (b.status === 'done') || (mkTaskDay(a) || '9999').localeCompare(mkTaskDay(b) || '9999'));
+}
+function mkTableHtml(groups, opts) {
+  opts = opts || {};
+  const head = `<div class="mk-row mk-head"><div class="mk-strip"></div><div class="mk-c mk-c-name">Úkol</div><div class="mk-c mk-c-owner">Řešitel</div><div class="mk-c mk-c-st">Stav</div><div class="mk-c mk-c-pr">Priorita</div><div class="mk-c mk-c-date">Termín</div></div>`;
+  return groups.map(g => {
+    const collapsed = !opts.noCollapse && mkCollapsed.has(g.id);
+    const c = g.campaign;
+    const done = g.tasks.filter(t => t.status === 'done').length;
+    let header = '';
+    if (!opts.noHeader) {
+      header = `<div class="mk-ghead${g.danger ? ' danger' : ''}" style="--g:${g.color}">
+        ${opts.noCollapse ? '' : `<button class="mk-caret${collapsed ? ' closed' : ''}" onclick="mkToggleGroup('${escAttr(g.id)}')" aria-label="${collapsed ? 'Rozbalit' : 'Sbalit'} skupinu">▾</button>`}
+        <span class="mk-gtitle${c ? ' link' : ''}" ${c ? `onclick="openCampaignDetail('${escAttr(c.id)}')" title="Otevřít kampaň"` : ''}>${esc(g.title)}</span>
+        ${c ? mkStatusPill(c.status) : ''}
+        ${c ? `<span class="mk-gmeta">${esc(c.service || '')} · ${mkFmtRange(c.startDate, c.endDate)}</span>` : ''}
+        ${c && c.ownerId ? mkAvatarHtml(c.ownerId, 22) : ''}
+        <span class="mk-gcount">${g.tasks.length ? `${done}/${g.tasks.length} hotovo` : 'bez úkolů'}</span>
+      </div>`;
+    }
+    let body = '';
+    if (!collapsed) {
+      body += head;
+      body += g.tasks.map(t => mkRowHtml(t, g.color, opts)).join('');
+      if (!g.tasks.length) body += `<div class="mk-row mk-emptyrow"><div class="mk-strip" style="background:${g.color}"></div><div class="mk-c mk-c-name mk-faint">${g.emptyText || 'Žádné úkoly'}</div></div>`;
+      if (g.addable && mkCanEdit()) {
+        body += `<div class="mk-row mk-addrow"><div class="mk-strip" style="background:${g.color};opacity:.45"></div><div class="mk-c mk-c-name"><input type="text" class="mk-addinput" placeholder="+ Přidat úkol (Enter)" maxlength="160" onkeydown="if(event.key==='Enter'){mkQuickAdd('${escAttr(g.campaign ? g.campaign.id : '')}',this)}"></div></div>`;
+      }
+    }
+    const days = g.tasks.map(mkTaskDay).filter(Boolean).sort();
+    const footer = g.tasks.length ? `<div class="mk-row mk-foot"><div class="mk-strip"></div><div class="mk-c mk-c-name"></div><div class="mk-c mk-c-owner"></div>
+      <div class="mk-c mk-c-st">${mkBattery(g.tasks.map(t => t.status || 'todo'), MK_TASK_STATUS)}</div>
+      <div class="mk-c mk-c-pr">${mkBattery(g.tasks.map(t => t.priority || 'medium'), MK_PRIORITY)}</div>
+      <div class="mk-c mk-c-date mk-faint">${days.length ? (days[0] === days[days.length - 1] ? mkFmtDay(days[0]) : mkFmtDay(days[0]) + ' až ' + mkFmtDay(days[days.length - 1])) : ''}</div></div>` : '';
+    return `<div class="mk-group" style="--g:${g.color}">${header}<div class="mk-table">${body}${footer}</div></div>`;
+  }).join('');
+}
+function mkRowHtml(t, color, opts) {
+  const st = mkTaskSt(t.status || 'todo'), pr = mkPrio(t.priority || 'medium');
+  const day = mkTaskDay(t), today = mkTodayYmd();
+  const over = t.status !== 'done' && day && day < today;
+  const isToday = t.status !== 'done' && day === today;
+  const cmt = comments.filter(c => c.taskId === t.id && (c.entityType === 'task' || !c.entityType)).length;
+  const att = (t.attachments || []).length;
+  const canSt = mkCanTouchTask(t), canEd = mkCanEditTask(t);
+  const camp = opts.showCampaign && t.campaignId ? campaigns.find(c => c.id === t.campaignId) : null;
+  const av = (t.assignees || []).map(id => mkAvatarHtml(id, 26)).filter(Boolean);
+  const id = escAttr(t.id);
+  return `<div class="mk-row${t.status === 'done' ? ' is-done' : ''}">
+    <div class="mk-strip" style="background:${color}"></div>
+    <div class="mk-c mk-c-name" onclick="openTaskDetail('${id}')">
+      <span class="mk-name">${esc(t.title)}</span>
+      ${day ? `<span class="mk-day-m${over ? ' over' : ''}">${mkFmtDay(day)}</span>` : ''}
+      ${camp ? `<span class="mk-subcamp">${esc(camp.title)}</span>` : ''}
+      <span class="mk-icons">${att ? `<span class="mk-ico" title="Přílohy">📎${att}</span>` : ''}<span class="mk-bubble${cmt ? ' has' : ''}" title="${cmt ? cmt + ' komentářů' : 'Přidat komentář'}">💬${cmt ? `<b>${cmt}</b>` : ''}</span></span>
+    </div>
+    <div class="mk-c mk-c-owner${canEd ? ' edit' : ''}" ${canEd ? `onclick="mkPickPeople(event,'${id}')"` : ''}>${av.length ? `<span class="mk-avs">${av.slice(0, 3).join('')}${av.length > 3 ? `<span class="mk-av more">+${av.length - 3}</span>` : ''}</span>` : '<span class="mk-av empty">+</span>'}</div>
+    <div class="mk-c mk-c-st mk-cell-label${canSt ? ' edit' : ''}" style="background:${st.color}" ${canSt ? `onclick="mkPickLabel(event,'${id}','status')"` : ''}>${esc(st.label)}</div>
+    <div class="mk-c mk-c-pr mk-cell-label${canEd ? ' edit' : ''}" style="background:${pr.color}" ${canEd ? `onclick="mkPickLabel(event,'${id}','priority')"` : ''}>${esc(pr.label)}</div>
+    <div class="mk-c mk-c-date${canEd ? ' edit' : ''}${over ? ' over' : ''}${isToday ? ' today' : ''}" ${canEd ? `onclick="mkPickDate(event,'${id}')"` : ''}>${day ? `${over ? '<span class="mk-warn">!</span>' : ''}${mkWeekday(day)} ${mkFmtDay(day)}` : '<span class="mk-faint">přidat</span>'}</div>
+  </div>`;
+}
+function mkToggleGroup(id) { if (mkCollapsed.has(id)) mkCollapsed.delete(id); else mkCollapsed.add(id); renderMarketing(); }
+function mkToggleAllGroups() {
+  if (mkCollapsed.size) mkCollapsed.clear();
+  else mkBoardGroups().forEach(g => mkCollapsed.add(g.id));
+  renderMarketing();
+}
+
+// ---------- TABULE ----------
+function mkBoardCampaigns() {
+  const today = mkTodayYmd();
+  const q = mkSearch.trim().toLowerCase();
+  return campaigns.filter(c => {
+    const archived = c.status === 'done' || c.status === 'cancelled';
+    if (mkScope === 'active' && archived) return false;
+    if (mkScope === 'archive' && !archived) return false;
+    return true;
+  }).sort((a, b) => {
+    const rank = c => c.status === 'running' ? 0 : (c.endDate >= today && c.status !== 'done' && c.status !== 'cancelled') ? 1 : 2;
+    return rank(a) - rank(b) || (a.startDate || '').localeCompare(b.startDate || '');
+  }).filter(c => {
+    if (!q) return true;
+    if (String(c.title).toLowerCase().includes(q)) return true;
+    return mkFilterTasks(mkCampTasks(c.id)).length > 0;
+  });
+}
+function mkBoardGroups() {
+  const q = mkSearch.trim().toLowerCase();
+  const groups = mkBoardCampaigns().map(c => {
+    const titleHit = q && String(c.title).toLowerCase().includes(q);
+    const list = titleHit ? mkCampTasks(c.id).filter(t => !(mkHideDone && t.status === 'done')) : mkFilterTasks(mkCampTasks(c.id));
+    return { id: c.id, title: c.title, color: mkService(c.service).color, campaign: c, tasks: mkSortTasks(list), addable: true, emptyText: mkCampTasks(c.id).length ? 'Žádný úkol neodpovídá filtru' : 'Kampaň zatím nemá úkoly' };
+  });
+  if (mkScope !== 'archive') {
+    const loose = mkFilterTasks(tasks.filter(t => t.segment === 'Marketing' && !(t.campaignId && campaigns.some(c => c.id === t.campaignId))));
+    if (loose.length) groups.push({ id: '__loose__', title: 'Mimo kampaň', color: '#676879', campaign: null, tasks: mkSortTasks(loose) });
+  }
+  return groups;
+}
+function renderMkBoard() {
+  const el = document.getElementById('mk-content');
+  const groups = mkBoardGroups();
+  const all = mkMarketingTasks();
+  const today = mkTodayYmd();
+  const over = all.filter(t => t.status !== 'done' && mkTaskDay(t) && mkTaskDay(t) < today).length;
+  const sub = document.getElementById('mk-subtitle');
+  if (sub) sub.textContent = `${campaigns.filter(c => c.status === 'running').length} kampaní běží · ${all.filter(t => t.status !== 'done').length} otevřených úkolů` + (over ? ` · ${over} po termínu` : '');
+  if (!groups.length) {
+    el.innerHTML = `<div class="mk-card"><div class="empty-state"><h3>${campaigns.length ? 'Nic neodpovídá filtru' : 'Zatím žádné kampaně'}</h3><p>${mkCanEdit() && !campaigns.length ? 'Začněte tlačítkem „Nová kampaň“.' : 'Zkuste změnit filtr.'}</p></div></div>`;
+    return;
+  }
+  el.innerHTML = mkTableHtml(groups);
 }
 
 // ---------- ROK ----------
@@ -5358,10 +5654,10 @@ function mkCampRowHtml(c) {
   const prog = mkCampProgress(c.id);
   const owner = mkEmpName(c.ownerId);
   return `<div class="mk-camp-row" onclick="openCampaignDetail('${escAttr(c.id)}')">
-    <div class="mk-camp-title"><span class="mk-svc-dot" style="background:${svc.color}"></span><span>${esc(c.title)}</span></div>
+    <div class="mk-camp-title"><span class="mk-gbar" style="background:${svc.color}"></span><span>${esc(c.title)}</span></div>
     <div class="mk-muted mk-hide-m">${mkFmtRange(c.startDate, c.endDate)}<div class="mk-faint">${esc(svc.key)}</div></div>
     <div class="mk-muted mk-hide-m">${owner ? esc(owner) : '<span class="mk-faint">bez odpovědné osoby</span>'}</div>
-    <div class="mk-hide-m">${prog.total ? `<div class="mk-prog"><div style="width:${prog.pct}%"></div></div><div class="mk-prog-txt">${prog.done} z ${prog.total} úkolů</div>` : '<span class="mk-faint">bez úkolů</span>'}</div>
+    <div class="mk-hide-m">${prog.total ? `${mkBattery(mkCampTasks(c.id).map(t => t.status || 'todo'), MK_TASK_STATUS)}<div class="mk-prog-txt">${prog.done} z ${prog.total} úkolů hotovo</div>` : '<span class="mk-faint">bez úkolů</span>'}</div>
     <div style="text-align:right">${mkStatusPill(c.status)}</div>
   </div>`;
 }
@@ -5376,90 +5672,50 @@ function mkTrackClick(ev, svcKey) {
 }
 
 // ---------- TÝDEN ----------
-function mkTaskRowHtml(t, opts) {
-  opts = opts || {};
-  const day = mkTaskDay(t);
-  const today = mkTodayYmd();
-  const over = t.status !== 'done' && day && day < today;
-  const who = (t.assignees || []).map(mkEmpName).filter(Boolean);
-  const cmt = comments.filter(c => c.taskId === t.id && (c.entityType === 'task' || !c.entityType)).length;
-  const att = (t.attachments || []).length;
-  const camp = opts.showCampaign && t.campaignId ? campaigns.find(c => c.id === t.campaignId) : null;
-  const canTouch = mkCanTouchTask(t);
-  const dayTxt = day ? `${mkWeekday(day)} ${mkFmtDay(day)}` : 'bez termínu';
-  return `<div class="mk-task${t.status === 'done' ? ' done' : ''}${over ? ' over' : ''}">
-    <button class="mk-check" ${canTouch ? '' : 'disabled'} title="${canTouch ? (t.status === 'done' ? 'Vrátit mezi nehotové' : 'Označit jako hotové') : 'Úkol může odškrtnout jen řešitel nebo vedení'}" onclick="mkToggleDone('${escAttr(t.id)}')">✓</button>
-    <div class="mk-task-main" onclick="openTaskDetail('${escAttr(t.id)}')">
-      <div class="mk-task-title">${esc(t.title)}</div>
-      <div class="mk-task-sub">
-        <span class="mk-day-m">${esc(dayTxt)}</span>
-        ${camp ? `<span>${esc(camp.title)}</span>` : ''}
-        <span>${who.length ? esc(who.join(', ')) : 'nepřiřazeno'}</span>
-        ${t.status !== 'done' && t.status !== 'todo' ? `<span>${esc(statusCz(t.status))}</span>` : ''}
-        ${cmt ? `<span title="Komentáře">💬 ${cmt}</span>` : ''}
-        ${att ? `<span title="Přílohy">📎 ${att}</span>` : ''}
-      </div>
-    </div>
-    <div class="mk-task-day">${esc(dayTxt)}</div>
-    ${t.priority === 'high' && t.status !== 'done' ? '<span class="mk-st cancelled" title="Vysoká priorita">!</span>' : '<span></span>'}
-  </div>`;
-}
-function mkPersonFilter(list) {
-  const uid = currentUser?.id || '';
-  if (mkWeekPerson === '__me__') return list.filter(t => (t.assignees || []).includes(uid));
-  if (mkWeekPerson) return list.filter(t => (t.assignees || []).includes(mkWeekPerson));
-  return list;
-}
 function renderMkWeek() {
   const el = document.getElementById('mk-content');
   const ws = mkYmd(mkWeekStart), we = mkYmd(mkAddDays(mkWeekStart, 6));
   const today = mkTodayYmd();
-  const all = mkPersonFilter(mkMarketingTasks());
-  const week = all.filter(t => { const d = mkTaskDay(t); return d >= ws && d <= we; })
-    .sort((a, b) => mkTaskDay(a).localeCompare(mkTaskDay(b)) || (a.status === 'done') - (b.status === 'done'));
+  const all = mkFilterTasks(mkMarketingTasks());
+  const week = all.filter(t => { const d = mkTaskDay(t); return d >= ws && d <= we; });
   const isCurrent = ws <= today && today <= we;
-  const overdueOld = isCurrent ? all.filter(t => { const d = mkTaskDay(t); return d && d < ws && t.status !== 'done'; }).sort((a, b) => mkTaskDay(a).localeCompare(mkTaskDay(b))) : [];
-  const overdueAll = all.filter(t => { const d = mkTaskDay(t); return d && d < today && t.status !== 'done'; }).length;
+  const overdueOld = isCurrent ? all.filter(t => { const d = mkTaskDay(t); return d && d < ws && t.status !== 'done'; }) : [];
+  const overdueAll = mkMarketingTasks().filter(t => { const d = mkTaskDay(t); return d && d < today && t.status !== 'done'; }).length;
   const running = campaigns.filter(c => c.status !== 'cancelled' && c.startDate <= we && c.endDate >= ws).sort((a, b) => a.startDate.localeCompare(b.startDate));
   const done = week.filter(t => t.status === 'done').length;
   const sub = document.getElementById('mk-subtitle');
   if (sub) sub.textContent = `Týden ${mkIsoWeek(mkWeekStart)} · ${week.length} ${plural(week.length, 'úkol', 'úkoly', 'úkolů')}, hotovo ${done}`;
   let html = `<div class="mk-stats">
-    <div class="mk-stat"><div class="mk-stat-label">Úkoly v týdnu</div><div class="mk-stat-val">${week.length}</div></div>
-    <div class="mk-stat"><div class="mk-stat-label">Hotovo</div><div class="mk-stat-val">${done}${week.length ? `<span style="font-size:15px;color:var(--ink-faint);font-family:var(--sans)"> · ${Math.round(done / week.length * 100)} %</span>` : ''}</div></div>
-    <div class="mk-stat"><div class="mk-stat-label">Po termínu celkem</div><div class="mk-stat-val${overdueAll ? ' danger' : ''}">${overdueAll}</div></div>
-    <div class="mk-stat"><div class="mk-stat-label">Kampaně v týdnu</div><div class="mk-stat-val">${running.length}</div></div>
+    <div class="mk-stat"><div class="mk-stat-label">Úkoly v týdnu</div><div class="mk-stat-val">${week.length}</div>${mkBattery(week.map(t => t.status || 'todo'), MK_TASK_STATUS)}</div>
+    <div class="mk-stat"><div class="mk-stat-label">Hotovo</div><div class="mk-stat-val" style="color:#00a35e">${week.length ? Math.round(done / week.length * 100) : 0} %</div><div class="mk-faint">${done} z ${week.length}</div></div>
+    <div class="mk-stat"><div class="mk-stat-label">Po termínu celkem</div><div class="mk-stat-val${overdueAll ? ' danger' : ''}">${overdueAll}</div><div class="mk-faint">${overdueAll ? 'nesplněné úkoly' : 'vše v termínu'}</div></div>
+    <div class="mk-stat"><div class="mk-stat-label">Kampaně v týdnu</div><div class="mk-stat-val">${running.length}</div><div class="mk-faint">${running.filter(c => c.status === 'running').length} běží</div></div>
   </div>`;
   if (running.length) {
-    html += '<div class="mk-chiprow"><span class="mk-faint" style="margin-right:4px">Probíhající kampaně:</span>' + running.map(c => {
+    html += '<div class="mk-chiprow">' + running.map(c => {
       const s = mkService(c.service);
-      return `<button class="mk-run-chip" onclick="openCampaignDetail('${escAttr(c.id)}')"><span class="mk-svc-dot" style="background:${s.color}"></span>${esc(c.title)} <span class="mk-faint">${mkFmtDay(c.startDate)} až ${mkFmtDay(c.endDate)}</span></button>`;
+      return `<button class="mk-run-chip" style="--g:${s.color}" onclick="openCampaignDetail('${escAttr(c.id)}')"><span class="mk-svc-dot" style="background:${s.color}"></span>${esc(c.title)}${mkStatusPill(c.status)}</button>`;
     }).join('') + '</div>';
   }
-  if (overdueOld.length) {
-    html += `<div class="mk-card"><div class="mk-group-head danger"><span class="mk-group-title static">Po termínu z předchozích týdnů</span><span class="mk-faint">${overdueOld.length}</span></div>${overdueOld.map(t => mkTaskRowHtml(t, { showCampaign: true })).join('')}</div>`;
-  }
-  if (!week.length) {
-    html += `<div class="mk-card"><div class="empty-state"><h3>Na tento týden nejsou žádné úkoly</h3><p>Úkoly vznikají v detailu kampaně, ručně nebo ze šablony.</p></div></div>`;
+  const groups = [];
+  if (overdueOld.length) groups.push({ id: '__over__', title: 'Po termínu z předchozích týdnů', color: '#e2445c', danger: true, tasks: mkSortTasks(overdueOld) });
+  const byCamp = {}, order = [];
+  week.forEach(t => {
+    const c = t.campaignId ? campaigns.find(x => x.id === t.campaignId) : null;
+    const k = c ? c.id : '__loose__';
+    if (!byCamp[k]) { byCamp[k] = []; order.push(k); }
+    byCamp[k].push(t);
+  });
+  order.sort((a, b) => (a === '__loose__') - (b === '__loose__'));
+  order.forEach(k => {
+    const c = campaigns.find(x => x.id === k);
+    groups.push(c ? { id: 'w_' + c.id, title: c.title, color: mkService(c.service).color, campaign: c, tasks: mkSortTasks(byCamp[k]) }
+                  : { id: 'w_loose', title: 'Mimo kampaň', color: '#676879', tasks: mkSortTasks(byCamp[k]) });
+  });
+  if (!week.length && !overdueOld.length) {
+    html += `<div class="mk-card"><div class="empty-state"><h3>Na tento týden nejsou žádné úkoly</h3><p>Úkoly se přidávají v Tabuli nebo v detailu kampaně.</p></div></div>`;
   } else {
-    const groups = {};
-    const order = [];
-    week.forEach(t => {
-      const k = t.campaignId && campaigns.find(c => c.id === t.campaignId) ? t.campaignId : '__none__';
-      if (!groups[k]) { groups[k] = []; order.push(k); }
-      groups[k].push(t);
-    });
-    order.sort((a, b) => (a === '__none__') - (b === '__none__'));
-    order.forEach(k => {
-      const list = groups[k];
-      const d = list.filter(t => t.status === 'done').length;
-      if (k === '__none__') {
-        html += `<div class="mk-card"><div class="mk-group-head"><span class="mk-group-title static">Mimo kampaň</span><span class="mk-faint">segment Marketing · ${d} z ${list.length} hotovo</span></div>${list.map(t => mkTaskRowHtml(t)).join('')}</div>`;
-      } else {
-        const c = campaigns.find(x => x.id === k);
-        html += `<div class="mk-card"><div class="mk-group-head">${mkSvcChip(c.service)}<span class="mk-group-title" onclick="openCampaignDetail('${escAttr(c.id)}')">${esc(c.title)}</span>${mkStatusPill(c.status)}<span class="mk-faint">${d} z ${list.length} hotovo</span></div>${list.map(t => mkTaskRowHtml(t)).join('')}</div>`;
-      }
-    });
+    html += mkTableHtml(groups, { noCollapse: true, showCampaign: false });
   }
   el.innerHTML = html;
 }
@@ -5537,23 +5793,8 @@ function openCampaignDetail(cid, keepScroll) {
   const editable = mkCanEdit();
   const owner = mkEmpName(c.ownerId);
   const list = mkCampTasks(cid).slice().sort((a, b) => (mkTaskDay(a) || '9999').localeCompare(mkTaskDay(b) || '9999'));
-  // úkoly po týdnech
-  let taskHtml = '';
-  if (!list.length) {
-    taskHtml = `<div class="mk-empty">Kampaň zatím nemá žádné úkoly.${editable ? ' Přidejte je ručně nebo ze šablony.' : ''}</div>`;
-  } else {
-    let lastKey = null;
-    list.forEach(t => {
-      const d = mkTaskDay(t);
-      const key = d ? mkYmd(mkMonday(mkParse(d))) : 'none';
-      if (key !== lastKey) {
-        lastKey = key;
-        if (key === 'none') taskHtml += '<div class="mk-week-label">Bez termínu</div>';
-        else { const m = mkParse(key); taskHtml += `<div class="mk-week-label">Týden ${mkIsoWeek(m)} · ${mkFmtDay(key)} až ${mkFmtDayLong(mkYmd(mkAddDays(m, 6)))}</div>`; }
-      }
-      taskHtml += mkTaskRowHtml(t);
-    });
-  }
+  const taskHtml = mkTableHtml([{ id: 'd_' + cid, title: c.title, color: svc.color, campaign: c, tasks: mkSortTasks(list), addable: true,
+    emptyText: 'Kampaň zatím nemá žádné úkoly.' + (editable ? ' Přidejte je řádkem níže nebo ze šablony.' : '') }], { noHeader: true, noCollapse: true });
   const cmts = comments.filter(cm => cm.taskId === cid && cm.entityType === 'campaign').sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
   const cmtHtml = cmts.length ? cmts.map(cm => `
     <div class="comment"><div class="comment-avatar">${initials(cm.authorName)}</div><div class="comment-body">
@@ -5576,15 +5817,14 @@ function openCampaignDetail(cid, keepScroll) {
       ${mkIsManager() ? `<div class="tdr-item"><div class="tdr-label">Rozpočet</div><div class="tdr-value">${mkFmtMoney(c.budget)}</div></div>` : ''}
     </div>
     ${(c.channels || []).length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${c.channels.map(ch => `<span class="chip" style="cursor:default;padding:5px 12px;font-size:12px">${esc(ch)}</span>`).join('')}</div>` : ''}
-    ${editable ? `<div class="mk-section" style="margin-top:14px"><div class="mk-section-title">Stav kampaně</div><div class="status-selector">${MK_STATUSES.map(s => `<button class="status-opt ${c.status === s.key ? 'active' : ''}" onclick="mkSetCampaignStatus('${escAttr(c.id)}','${s.key}')">${s.label}</button>`).join('')}</div></div>` : ''}
+    ${editable ? `<div class="mk-section" style="margin-top:14px"><div class="mk-section-title">Stav kampaně</div><div class="status-selector">${MK_STATUSES.map(s => `<button class="status-opt ${c.status === s.key ? 'active' : ''}" style="${c.status === s.key ? `background:${s.color};border-color:${s.color};color:#fff` : `border-color:${s.color}`}" onclick="mkSetCampaignStatus('${escAttr(c.id)}','${s.key}')">${s.label}</button>`).join('')}</div></div>` : ''}
     ${c.desc ? `<div class="mk-section"><div class="mk-section-title">Popis a zadání</div><div class="mk-text">${esc(c.desc)}</div></div>` : ''}
     <div class="mk-section">
       <div class="mk-section-title">Úkoly${prog.total ? ` · ${prog.done} z ${prog.total} hotovo` : ''}<span class="mk-spacer"></span>
         ${editable ? `<button class="btn-sm secondary" style="padding:7px 13px;font-size:12px" onclick="openMkGenerator('${escAttr(c.id)}')">Úkoly ze šablony</button>` : ''}
         ${editable ? `<button class="btn-sm primary" style="padding:7px 13px;font-size:12px" onclick="mkNewTaskForCampaign('${escAttr(c.id)}')">+ Úkol</button>` : ''}
       </div>
-      ${prog.total ? `<div class="mk-prog" style="margin-bottom:12px"><div style="width:${prog.pct}%"></div></div>` : ''}
-      <div class="mk-card" style="margin:0;box-shadow:none">${taskHtml}</div>
+      ${taskHtml}
     </div>
     ${c.results || editable ? `<div class="mk-section"><div class="mk-section-title">Vyhodnocení</div>${c.results ? `<div class="mk-text">${esc(c.results)}</div>` : '<span class="mk-faint">Doplňte po skončení kampaně přes „Upravit kampaň“.</span>'}</div>` : ''}
     <div class="mk-section">
@@ -6027,9 +6267,142 @@ async function deleteMkTemplate(tplId) {
   showToast('Šablona smazána');
 }
 
+// ============================================================
+// ÚPRAVY PŘÍMO V TABULCE (popover jako v monday.com)
+// ============================================================
+let mkPopCtx = null;
+function mkPopEl() {
+  let el = document.getElementById('mk-pop');
+  if (!el) { el = document.createElement('div'); el.id = 'mk-pop'; el.className = 'mk-pop'; document.body.appendChild(el); }
+  return el;
+}
+function mkOpenPop(anchor, html, ctx) {
+  const el = mkPopEl();
+  el.innerHTML = html;
+  el.style.display = 'block';
+  el.style.visibility = 'hidden';
+  const r = anchor.getBoundingClientRect();
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+  let top = r.bottom + 6;
+  if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+  el.style.visibility = 'visible';
+  mkPopCtx = ctx || {};
+}
+function mkClosePop() { const el = document.getElementById('mk-pop'); if (el) el.style.display = 'none'; mkPopCtx = null; }
+document.addEventListener('mousedown', ev => {
+  const el = document.getElementById('mk-pop');
+  if (el && el.style.display === 'block' && !el.contains(ev.target)) mkClosePop();
+});
+window.addEventListener('scroll', () => mkClosePop(), true);
+window.addEventListener('resize', () => mkClosePop());
+
+function mkPickLabel(ev, taskId, field) {
+  ev.stopPropagation();
+  const t = tasks.find(x => x.id === taskId);
+  if (!t) return;
+  const opts = field === 'status' ? MK_TASK_STATUS : MK_PRIORITY;
+  const cur = field === 'status' ? (t.status || 'todo') : (t.priority || 'medium');
+  mkOpenPop(ev.currentTarget, `<div class="mk-pop-labels">${opts.map(o => `<button class="mk-pop-label${o.key === cur ? ' cur' : ''}" style="background:${o.color}" onclick="mkSetTaskField('${escAttr(taskId)}','${field}','${o.key}')">${esc(o.label)}</button>`).join('')}</div>`);
+}
+function mkPickPeople(ev, taskId) {
+  ev.stopPropagation();
+  const t = tasks.find(x => x.id === taskId);
+  if (!t) return;
+  if (!employees.length) { showToast('V portálu nejsou žádní zaměstnanci', 'error'); return; }
+  const sel = new Set(t.assignees || []);
+  mkOpenPop(ev.currentTarget, `<div class="mk-pop-title">Řešitelé</div><div class="mk-pop-people">${employees.map(e => `<label class="mk-pop-person"><input type="checkbox" value="${escAttr(e.id)}" ${sel.has(e.id) ? 'checked' : ''}>${mkAvatarHtml(e.id, 24)}<span>${esc(e.name)}<small>${esc(e.dept || '')}</small></span></label>`).join('')}</div><div class="mk-pop-actions"><button class="mk-tbtn" onclick="mkClosePop()">Zrušit</button><button class="mk-tbtn primary" onclick="mkSavePeople('${escAttr(taskId)}')">Uložit</button></div>`);
+}
+function mkSavePeople(taskId) {
+  const ids = [...document.querySelectorAll('#mk-pop .mk-pop-person input:checked')].map(i => i.value);
+  if (!ids.length) { showToast('Úkol musí mít aspoň jednoho řešitele', 'error'); return; }
+  mkSetTaskField(taskId, 'assignees', ids);
+}
+function mkPickDate(ev, taskId) {
+  ev.stopPropagation();
+  const t = tasks.find(x => x.id === taskId);
+  if (!t) return;
+  const cur = mkTaskDay(t);
+  const quick = [['Dnes', 0], ['Zítra', 1], ['Za týden', 7]].map(q => `<button class="mk-tbtn" onclick="mkSetTaskField('${escAttr(taskId)}','deadline','${mkYmd(mkAddDays(new Date(), q[1]))}')">${q[0]}</button>`).join('');
+  mkOpenPop(ev.currentTarget, `<div class="mk-pop-title">Termín</div><input type="date" class="mk-pop-date" value="${escAttr(cur)}" onchange="mkSetTaskField('${escAttr(taskId)}','deadline',this.value)"><div class="mk-pop-quick">${quick}${cur ? `<button class="mk-tbtn" onclick="mkSetTaskField('${escAttr(taskId)}','deadline','')">Bez termínu</button>` : ''}</div>`);
+  setTimeout(() => { const i = document.querySelector('#mk-pop .mk-pop-date'); if (i) i.focus(); }, 30);
+}
+
+async function mkSetTaskField(taskId, field, value) {
+  mkClosePop();
+  const t = tasks.find(x => x.id === taskId);
+  if (!t) return;
+  if (field === 'status' ? !mkCanTouchTask(t) : !mkCanEditTask(t)) { showToast('Na tuto změnu nemáte oprávnění', 'error'); return; }
+  const prev = { status: t.status, priority: t.priority, deadline: t.deadline, assignees: (t.assignees || []).slice(), completedAt: t.completedAt, statusChangedAt: t.statusChangedAt };
+  let apiAction, payload, toast, newPeople = [];
+  if (field === 'status') {
+    if (t.status === value) return;
+    t.status = value; t.statusChangedAt = new Date().toISOString();
+    if (value === 'done') t.completedAt = new Date().toISOString();
+    apiAction = 'updateTaskStatus'; payload = { id: taskId, status: value, changedByName: currentUser?.name || '' };
+    toast = 'Stav: ' + mkTaskSt(value).label;
+  } else if (field === 'priority') {
+    if (t.priority === value) return;
+    t.priority = value; apiAction = 'updateTask'; payload = { id: taskId, priority: value }; toast = 'Priorita: ' + mkPrio(value).label;
+  } else if (field === 'deadline') {
+    const iso = value ? mkDeadlineIso(value) : '';
+    if (mkTaskDay(t) === (value || '')) return;
+    t.deadline = iso; apiAction = 'updateTask'; payload = { id: taskId, deadline: iso }; toast = value ? 'Termín: ' + mkFmtDayLong(value) : 'Termín odebrán';
+  } else if (field === 'assignees') {
+    newPeople = value.filter(id => !prev.assignees.includes(id));
+    t.assignees = value; apiAction = 'updateTask'; payload = { id: taskId, assignees: value }; toast = 'Řešitelé uloženi';
+  } else return;
+  mkRefreshViews();
+  if (DEMO_MODE()) { showToast(toast, 'success'); return; }
+  try {
+    await apiCall(apiAction, payload);
+    newPeople.forEach(uid => { if (uid !== currentUser?.id) apiCall('pushNotification', { recipientId: uid, type: 'task', icon: '📌', message: 'Byl vám přiřazen úkol: ' + t.title, link: 'marketing' }).catch(() => {}); });
+    showToast(toast, 'success');
+  } catch (e) {
+    Object.assign(t, prev);
+    mkRefreshViews();
+    showToast('Nepodařilo se uložit: ' + e.message, 'error');
+  }
+}
+
+// Rychlé přidání úkolu řádkem ve skupině (Enter)
+async function mkQuickAdd(campaignId, input) {
+  const title = (input.value || '').trim();
+  if (!title || input.dataset.busy) return;
+  if (!mkCanEdit()) return;
+  const c = campaignId ? campaigns.find(x => x.id === campaignId) : null;
+  const uid = currentUser?.id || '';
+  let who = [];
+  if (c && c.ownerId && employees.some(e => e.id === c.ownerId)) who = [c.ownerId];
+  else if (employees.some(e => e.id === uid)) who = [uid];
+  if (mkNotReady()) return;
+  const t = { id: 'task_' + Date.now(), title, desc: '', segment: 'Marketing', priority: 'medium', status: 'todo', assignees: who, dependsOn: [], deadline: '', createdBy: uid, createdByName: currentUser?.name || '', createdAt: new Date().toISOString(), completedAt: '', attachments: [], campaignId: campaignId || '' };
+  input.dataset.busy = '1';
+  if (!DEMO_MODE()) {
+    try {
+      const res = await apiCall('addTask', { title, desc: '', segment: 'Marketing', priority: 'medium', status: 'todo', assignees: who, dependsOn: [], deadline: '', createdBy: uid, createdByName: t.createdByName, campaignId: campaignId || '' });
+      t.id = res.id || t.id;
+    } catch (e) { delete input.dataset.busy; showToast('Chyba: ' + e.message, 'error'); return; }
+  }
+  tasks.push(t);
+  input.value = '';
+  delete input.dataset.busy;
+  const keep = campaignId;
+  mkRefreshViews();
+  showToast(who.length ? 'Úkol přidán' : 'Úkol přidán, doplňte řešitele', 'success');
+  setTimeout(() => {
+    const inputs = [...document.querySelectorAll('.mk-addinput')];
+    const target = inputs.find(i => (i.getAttribute('onkeydown') || '').indexOf("'" + keep + "'") >= 0);
+    if (target) target.focus();
+  }, 30);
+}
+
 // Escape zavře nejvyšší marketingový modal
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Escape') return;
+  const pop = document.getElementById('mk-pop');
+  if (pop && pop.style.display === 'block') { mkClosePop(); return; }
   if (mkModalOpen('task-detail-modal') || mkModalOpen('task-modal')) return;
   if (mkModalOpen('mk-gen-modal')) closeMkGenerator();
   else if (mkModalOpen('mk-tpl-modal')) closeMkTemplateEditor();
